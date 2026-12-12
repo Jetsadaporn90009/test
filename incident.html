@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport">
+  <title>แจ้งปัญหา &amp; โยกคิว • ตุ๊กตุ๊กหัวกบสงขลา</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <style>
+    @layer base {
+      html, body { width: 100%; margin: 0; padding: 0; }
+      body { overscroll-behavior: none; font-family: 'Kanit', 'Plus Jakarta Sans', -apple-system, sans-serif; }
+      .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+      .pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    ::-webkit-scrollbar { display: none; }
+  </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-tertiary-fixed-variant": "#005236",
+            "on-secondary": "#ffffff",
+            "surface-tint": "#3a608d",
+            "tertiary-fixed": "#6ffbbe",
+            "tertiary": "#002b1b",
+            "on-surface-variant": "#42474f",
+            "on-error-container": "#93000a",
+            "primary-fixed-dim": "#a4c9fc",
+            "on-tertiary-fixed": "#002113",
+            "surface-variant": "#e1e3e4",
+            "surface-container-highest": "#e1e3e4",
+            "secondary": "#954a00",
+            "secondary-fixed": "#ffdcc6",
+            "surface-bright": "#f8f9fa",
+            "on-primary-fixed": "#001c38",
+            "primary": "#002546",
+            "inverse-on-surface": "#f0f1f2",
+            "error-container": "#ffdad6",
+            "secondary-container": "#ff850d",
+            "primary-fixed": "#d3e4ff",
+            "on-secondary-fixed-variant": "#713700",
+            "surface-container-low": "#f3f4f5",
+            "on-primary-container": "#81a6d7",
+            "outline": "#737780",
+            "on-surface": "#191c1d",
+            "tertiary-fixed-dim": "#4edea3",
+            "surface-dim": "#d9dadb",
+            "on-primary": "#ffffff",
+            "on-secondary-fixed": "#301400",
+            "on-error": "#ffffff",
+            "secondary-fixed-dim": "#ffb784",
+            "error": "#ba1a1a",
+            "primary-container": "#0d3b66",
+            "surface-container-lowest": "#ffffff",
+            "outline-variant": "#c3c6d0",
+            "background": "#f8f9fa",
+            "on-primary-fixed-variant": "#204874",
+            "inverse-primary": "#a4c9fc",
+            "tertiary-container": "#00432c",
+            "on-background": "#191c1d",
+            "on-tertiary-container": "#14ba82",
+            "surface-container": "#edeeef",
+            "surface": "#f8f9fa",
+            "on-secondary-container": "#602e00",
+            "surface-container-high": "#e7e8e9",
+            "on-tertiary": "#ffffff",
+            "inverse-surface": "#2e3132"
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.5rem",
+            xl: "0.75rem",
+            full: "9999px"
+          },
+          spacing: {
+            "space-sm": "0.5rem",
+            margin: "1rem",
+            "space-xl": "1.75rem",
+            "space-lg": "1.25rem",
+            "space-md": "1rem",
+            gutter: "1rem",
+            "space-xs": "0.25rem"
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface text-on-surface flex flex-col min-h-screen">
+  <header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe">
+    <div class="h-20 px-margin flex items-center justify-between gap-space-sm">
+      <div class="flex items-center gap-space-sm min-w-0">
+        <div class="relative flex items-center justify-center shrink-0">
+          <div class="w-11 h-11 rounded-full bg-primary-container flex items-center justify-center shadow-sm">
+            <span class="material-symbols-outlined text-secondary-fixed text-[24px]">local_taxi</span>
+          </div>
+          <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-tertiary-fixed-dim ring-2 ring-surface-container-lowest"></span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <div class="flex items-center gap-space-xs">
+            <span class="text-[14px] font-bold text-primary truncate">ลุงสมหมาย ใจดี</span>
+            <span class="bg-secondary/10 text-secondary px-1.5 py-0.5 rounded-full font-bold text-[10px] shrink-0">สข 1024</span>
+          </div>
+          <div class="flex items-center gap-space-xs">
+            <span class="text-[13px] text-on-surface-variant truncate">คิว 01 ท่าเมืองเก่า</span>
+            <span class="inline-block w-1 h-1 rounded-full bg-outline-variant"></span>
+            <span class="font-bold text-[10px] text-on-tertiary-container flex items-center gap-0.5 shrink-0">
+              <span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-container animate-pulse"></span>
+              <span>ออนไลน์</span>
+            </span>
+          </div>
+        </div>
+      </div>
+      <div class="flex items-center gap-space-xs shrink-0">
+        <button aria-label="Notifications" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface-variant hover:text-on-surface relative" onclick="appNotify('พร้อมส่งสัญญาณฉุกเฉินถึงศูนย์ Dispatcher เมืองเก่าสงขลา')" type="button">
+          <span class="material-symbols-outlined text-[24px]">notifications</span>
+          <span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-secondary-container"></span>
+        </button>
+        <button onclick="goToRoute('profile-and-earnings')" class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shadow-sm" type="button" aria-label="บัญชีคนขับ">
+          <span class="material-symbols-outlined text-on-primary text-[18px]">person</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex flex-col relative w-full pt-20 pb-24 bg-surface min-h-screen">
+    <div class="flex flex-col w-full pb-8">
+      <div class="bg-error text-on-error px-margin py-3.5 flex items-start gap-space-sm shadow-md">
+        <div class="w-8 h-8 rounded-full bg-surface-container-lowest/20 flex items-center justify-center shrink-0 mt-0.5">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">emergency_home</span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <h2 class="text-[17px] font-bold leading-tight text-on-error">ระบบแจ้งเหตุฉุกเฉิน &amp; ขอโยกคิว</h2>
+          <p class="text-[13px] text-on-error/90 mt-0.5">ระบบจะส่งสัญญาณด่วนถึง Dispatcher เมืองเก่าสงขลา และส่งต่องานให้เพื่อนร่วมทางที่ใกล้ที่สุดทันที</p>
+        </div>
+      </div>
+
+      <div class="px-margin flex flex-col gap-space-lg mt-space-md">
+        <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm relative overflow-hidden">
+          <div class="absolute -right-6 -bottom-6 w-24 h-24 bg-error-container/40 rounded-full pointer-events-none"></div>
+          <div class="flex items-center justify-between gap-space-sm mb-space-sm">
+            <span class="bg-error-container text-on-error-container font-bold text-[11px] px-2.5 py-1 rounded-full flex items-center gap-1">
+              <span class="material-symbols-outlined text-[14px]">swap_horizontal_circle</span>
+              งานที่ต้องโยกส่งต่อ
+            </span>
+            <span class="text-[12px] font-bold text-primary tracking-wide">#TK-SK9042</span>
+          </div>
+          <div class="flex items-center gap-space-sm">
+            <div class="w-12 h-12 rounded-xl bg-primary-container flex items-center justify-center text-on-primary shrink-0 shadow-inner">
+              <span class="material-symbols-outlined text-[26px]">person</span>
+            </div>
+            <div class="flex flex-col min-w-0">
+              <span class="text-[17px] font-bold text-on-surface truncate">คุณพิมพ์ใจ ลิขิตสกุล</span>
+              <div class="flex items-center gap-1.5 text-on-surface-variant text-[12px] font-semibold mt-0.5">
+                <span class="material-symbols-outlined text-[16px] text-secondary">schedule</span>
+                <span>นัดเวลารับ 10:30 น. (อีก 12 นาที)</span>
+              </div>
+            </div>
+          </div>
+          <div class="mt-space-md bg-surface-container-low rounded-lg p-space-sm flex flex-col gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-secondary-container shrink-0"></span>
+              <span class="text-[13px] text-on-surface truncate"><strong class="font-bold">จุดรับ:</strong> ถนนนางงาม ย่านเมืองเก่าสงขลา (หน้าร้านไอติมโอ่ง)</span>
+            </div>
+            <div class="ml-1 w-0.5 h-2 bg-outline-variant"></div>
+            <div class="flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-sm bg-primary-container shrink-0"></span>
+              <span class="text-[13px] text-on-surface truncate"><strong class="font-bold">ส่งปลายทาง:</strong> หาดสมิหลา (ลานจอดหน้าลานรูปปั้นนางเงือกทอง)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-space-sm">
+          <div class="flex items-center justify-between">
+            <label class="text-[14px] font-bold text-primary flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-secondary text-[20px]">category</span>
+              เลือกประเภทปัญหาที่พบ
+            </label>
+            <span class="text-[11px] font-bold text-error">* จำเป็นต้องเลือก</span>
+          </div>
+          <div class="grid grid-cols-2 gap-space-sm" id="category-container">
+            <button class="category-btn active text-left p-space-sm rounded-xl bg-error-container text-on-error-container shadow-sm flex flex-col justify-between h-24 transition-all" data-id="flat_tire" type="button">
+              <div class="flex items-center justify-between w-full">
+                <div class="w-8 h-8 rounded-lg bg-surface-container-lowest flex items-center justify-center text-error">
+                  <span class="material-symbols-outlined text-[20px]">car_crash</span>
+                </div>
+                <span class="material-symbols-outlined check-icon text-[18px] text-error" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+              </div>
+              <span class="text-[13px] font-bold leading-tight">รถเสีย / ยางแบน / เครื่องดับ</span>
+            </button>
+
+            <button class="category-btn text-left p-space-sm rounded-xl bg-surface-container-lowest text-on-surface shadow-sm flex flex-col justify-between h-24 transition-all" data-id="accident" type="button">
+              <div class="flex items-center justify-between w-full">
+                <div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface-variant">
+                  <span class="material-symbols-outlined text-[20px]">medical_services</span>
+                </div>
+                <span class="material-symbols-outlined check-icon hidden text-[18px] text-error" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+              </div>
+              <span class="text-[13px] font-bold leading-tight">อุบัติเหตุ / กายไม่พร้อม</span>
+            </button>
+
+            <button class="category-btn text-left p-space-sm rounded-xl bg-surface-container-lowest text-on-surface shadow-sm flex flex-col justify-between h-24 transition-all" data-id="weather" type="button">
+              <div class="flex items-center justify-between w-full">
+                <div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface-variant">
+                  <span class="material-symbols-outlined text-[20px]">tsunami</span>
+                </div>
+                <span class="material-symbols-outlined check-icon hidden text-[18px] text-error" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+              </div>
+              <span class="text-[13px] font-bold leading-tight">น้ำท่วมขัง / ทางปิด</span>
+            </button>
+
+            <button class="category-btn text-left p-space-sm rounded-xl bg-surface-container-lowest text-on-surface shadow-sm flex flex-col justify-between h-24 transition-all" data-id="emergency" type="button">
+              <div class="flex items-center justify-between w-full">
+                <div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface-variant">
+                  <span class="material-symbols-outlined text-[20px]">family_restroom</span>
+                </div>
+                <span class="material-symbols-outlined check-icon hidden text-[18px] text-error" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+              </div>
+              <span class="text-[13px] font-bold leading-tight">ธุระด่วนฉุกเฉินครอบครัว</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-1.5 text-[12px] font-bold text-primary">
+              <span class="material-symbols-outlined text-on-tertiary-container text-[18px] animate-pulse">my_location</span>
+              พิกัดดาวเทียมปัจจุบัน (GPS ล็อกแล้ว)
+            </div>
+            <span class="bg-tertiary-fixed text-on-tertiary-fixed font-bold text-[10px] px-2 py-0.5 rounded-full flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-container"></span>
+              แม่นยำสูง
+            </span>
+          </div>
+          <p class="text-[14px] text-on-surface">
+            ถนนนางงาม ซอย 3 ใกล้ศาลเจ้าพ่อหลักเมืองสงขลา (ห่างจากจุดรับผู้โดยสาร 250 เมตร)
+          </p>
+          <div class="w-full h-24 rounded-lg bg-cover bg-center mt-1 relative flex items-center justify-center overflow-hidden" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBIlBJLS-k6-zzO24_eAUU5a9te_Pf9_anhxJddiOG59pLcfgY8t_nFsGYBcmuuA5EAtaS3Cv460o0y5NCRw7br5ob4H43YfqN0KAP8NzK6CfzG8cIMWetBk5s4U3FYdiYc-YaaJ0HCiVuDNHb76-Czxtvs3yaWB1zy6NwBtv5GbF4PGxwo25a5BHqIh9voaBkHxFEEJob6J2EaOv302s6r8LsCWeQM2rrjTco5eUfC')">
+            <div class="absolute inset-0 bg-primary/20 backdrop-blur-[1px]"></div>
+            <div class="relative bg-surface-container-lowest/90 px-3 py-1.5 rounded-full shadow-md flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-error animate-ping"></span>
+              <span class="text-[11px] font-bold text-on-surface">จุดที่รถตุ๊กตุ๊กหัวกบจอดอยู่</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+          <label class="text-[14px] font-bold text-primary flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-secondary text-[20px]">photo_camera</span>
+            หลักฐานภาพถ่ายสภาพรถ / เหตุขัดข้อง
+          </label>
+          <div class="flex gap-space-sm items-center">
+            <div id="photo-preview-box" class="relative w-20 h-20 rounded-xl overflow-hidden shadow-inner shrink-0">
+              <img class="w-full h-full object-cover" alt="ภาพตัวอย่างยางรถแบน" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrvFm0mC-58GO8zSd44UbpLOFK8BDjeEscOTsVZboN8bVvD_qOxWN1Qz5qvlX5XniVlhnp_vPqv0jcVDrm1D-T6cAm6zHZb6WmGjp3_hSJC-JTruSkyImVkx_1jMjVlLPvoAW0SJNIjeDmmZ_GN7iTQ-qJWQSM5lJpRTCKR57tHnTGjWTNWxbTmm-BPccCv4hnrPxbPoa6VM-0lldT7JVgstDiM4y7uxcDcNJHwAbp">
+              <div class="absolute inset-0 bg-primary/30 flex items-center justify-center">
+                <span class="material-symbols-outlined text-on-primary text-[20px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+              </div>
+              <button onclick="document.getElementById('photo-preview-box').classList.add('hidden')" class="absolute top-1 right-1 w-5 h-5 rounded-full bg-error text-on-error flex items-center justify-center shadow-sm" type="button" aria-label="ลบรูป">
+                <span class="material-symbols-outlined text-[12px]">close</span>
+              </button>
+            </div>
+            <button onclick="appNotify('แนบรูปภาพสภาพรถเพิ่มเติมเรียบร้อย (1/3 รูป)')" class="flex-1 h-20 rounded-xl bg-surface-container-low hover:bg-surface-container flex flex-col items-center justify-center gap-1 text-on-surface-variant transition-colors" type="button">
+              <span class="material-symbols-outlined text-[24px] text-primary">add_a_photo</span>
+              <span class="text-[11px] font-bold">ถ่ายเพิ่มอีกมุม (สูงสุด 3 รูป)</span>
+            </button>
+          </div>
+
+          <div class="flex flex-col gap-1 mt-1">
+            <span class="text-[12px] font-bold text-on-surface-variant">ข้อความแจ้งศูนย์จัดคิว (Dispatcher):</span>
+            <textarea class="w-full rounded-lg bg-surface-container-low p-space-sm text-[13px] text-on-surface focus:outline-none focus:bg-surface-container-lowest focus:shadow-md transition-all resize-none" placeholder="ระบุอาการรถ หรือความช่วยเหลือที่ต้องการ..." rows="2">ยางหลังขวาโดนตะปูแบนสนิท กำลังเข็นรถเข้าปะยางซอย 3 ขอส่งต่อโยกงาน #TK-SK9042 (คุณพิมพ์ใจ) ให้พี่สุชาติ คิว 02 รับช่วงต่อแทนครับ</textarea>
+          </div>
+        </div>
+
+        <div class="bg-primary text-on-primary rounded-xl p-space-md shadow-md flex flex-col gap-space-sm relative overflow-hidden">
+          <div class="absolute -right-10 -top-10 w-28 h-28 bg-on-primary/5 rounded-full"></div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold text-secondary-fixed bg-secondary-container/20 px-2 py-0.5 rounded-full flex items-center gap-1">
+              <span class="material-symbols-outlined text-[14px]">electric_bolt</span>ระบบเตรียมจับคู่คิวอัตโนมัติ
+            </span>
+            <span class="text-[11px] font-bold text-primary-fixed">พร้อมรับงานแทนทันที</span>
+          </div>
+          <div class="flex items-center gap-space-md mt-1">
+            <div class="relative shrink-0">
+              <img class="w-14 h-14 rounded-xl object-cover shadow-md" alt="พี่สุชาติ นครใน" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtR8-QSxWjrobEE98mIbNpVzWh7PXRXBUY57F0i9FtxdDmeh0-L2tfin4oj1glDPJxiUjfezSjIoWxWGXk8iW2KHIiwmHL-iPhEj96OkozUxqXF74RkA-zP6ACt-wQF_C5ilmPvGBjzieuldjuwtTCFXPngSjX1LpK5HIF0wDq3L6uNQYCkwxxjGdISdz_vCiYaxJGaEpN0Rs8BIqX9XDvTFVbU6PT95TXRF3qhGHf">
+              <span class="absolute -bottom-1 -right-1 w-4 h-4 bg-tertiary-fixed-dim rounded-full flex items-center justify-center ring-2 ring-primary">
+                <span class="material-symbols-outlined text-[10px] text-tertiary">check</span>
+              </span>
+            </div>
+            <div class="flex flex-col min-w-0">
+              <div class="flex items-center gap-2">
+                <h4 class="text-[17px] font-bold text-on-primary truncate">พี่สุชาติ นครใน</h4>
+                <span class="bg-surface-container-lowest/15 text-[11px] font-bold px-1.5 py-0.5 rounded text-secondary-fixed shrink-0">สข 0889</span>
+              </div>
+              <span class="text-[13px] text-on-primary-container truncate">คิว 02 ประจำท่าเมืองเก่า/เก้าเส้ง</span>
+              <div class="flex items-center gap-1 text-secondary-fixed-dim text-[11px] font-bold mt-0.5">
+                <span class="material-symbols-outlined text-[14px] shrink-0">near_me</span>
+                <span class="truncate">ห่างจากจุดรับคุณพิมพ์ใจเพียง 400 ม. (ถึงใน 4 นาที)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-space-sm pt-2">
+          <button class="w-full h-14 rounded-xl bg-error hover:bg-error/90 active:scale-[0.98] text-on-error text-[17px] font-bold flex items-center justify-center gap-2 shadow-lg transition-all" id="confirm-transfer-btn" type="button">
+            <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">warning</span>
+            <span>ยืนยันส่งเรื่อง &amp; โยกคิวฉุกเฉิน</span>
+          </button>
+          <a class="w-full h-12 rounded-xl bg-surface-container-lowest text-primary text-[14px] font-bold flex items-center justify-center gap-2 shadow-sm hover:bg-surface-container-low transition-colors" href="tel:074234567">
+            <div class="w-6 h-6 rounded-full bg-error-container text-on-error-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-[16px]">call</span>
+            </div>
+            <span>โทรสายตรง Admin สงขลา ด่วน (074-234-567)</span>
+          </a>
+          <button onclick="goToRoute('todays-queue')" class="w-full py-2.5 text-center text-[13px] font-semibold text-on-surface-variant hover:text-on-surface transition-colors flex items-center justify-center gap-1" type="button">
+            <span class="material-symbols-outlined text-[16px]">undo</span>
+            <span>ยกเลิก / รถวิ่งได้ตามปกติแล้ว</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="fixed inset-0 z-50 bg-primary/60 backdrop-blur-sm hidden flex items-center justify-center px-margin" id="transfer-modal">
+        <div class="bg-surface-container-lowest rounded-xl p-space-lg w-full max-w-sm flex flex-col items-center text-center shadow-2xl">
+          <div class="w-16 h-16 rounded-full bg-tertiary-fixed text-tertiary flex items-center justify-center mb-space-md animate-bounce">
+            <span class="material-symbols-outlined text-[36px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+          </div>
+          <h3 class="text-[20px] font-bold text-primary mb-1">ส่งเรื่องโยกคิวสำเร็จ</h3>
+          <p class="text-[14px] text-on-surface-variant mb-space-lg">ระบบได้แจ้งเตือนคุณพิมพ์ใจและโยกงาน #TK-SK9042 ส่งไม้ต่อให้ <span class="font-bold text-on-surface">พี่สุชาติ นครใน (สข 0889 • คิว 02)</span> เรียบร้อยแล้ว ลุงสมหมายสามารถนำรถเข้าซ่อมได้อย่างปลอดภัย</p>
+          <button class="w-full h-12 rounded-xl bg-primary text-on-primary text-[14px] font-bold shadow-md" id="close-modal-btn" type="button">
+            กลับหน้าคิวงานของฉัน
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface-container-lowest/95 backdrop-blur-xl shadow-[0_-2px_12px_rgba(13,59,102,0.06)] border-t border-outline-variant/20">
+    <div class="flex justify-around items-center h-16 px-space-xs">
+      <a class="flex flex-col items-center justify-center flex-1 h-full text-on-surface-variant hover:text-primary transition-colors" data-path="todays-queue" href="index.html">
+        <span class="material-symbols-outlined text-[22px]">format_list_numbered</span>
+        <span class="text-[10px] font-bold mt-0.5 truncate">คิวงานวันนี้</span>
+      </a>
+      <a class="flex flex-col items-center justify-center flex-1 h-full text-on-surface-variant hover:text-primary transition-colors" data-path="available-jobs" href="jobs.html">
+        <span class="material-symbols-outlined text-[22px]">hail</span>
+        <span class="text-[10px] font-bold mt-0.5 truncate">รับงานใหม่</span>
+      </a>
+      <a aria-current="page" class="flex flex-col items-center justify-center flex-1 h-full transition-colors text-primary font-extrabold" data-path="incident-and-support" href="incident.html">
+        <span class="material-symbols-outlined text-[22px] text-secondary-container" style="font-variation-settings: 'FILL' 1;">support_agent</span>
+        <span class="text-[10px] font-bold mt-0.5 truncate">แจ้งปัญหา</span>
+      </a>
+      <a class="flex flex-col items-center justify-center flex-1 h-full text-on-surface-variant hover:text-primary transition-colors" data-path="profile-and-earnings" href="earnings.html">
+        <span class="material-symbols-outlined text-[22px]">account_balance_wallet</span>
+        <span class="text-[10px] font-bold mt-0.5 truncate">รายได้ &amp; บัญชี</span>
+      </a>
+    </div>
+  </nav>
+
+  <script src="assets/app.js"></script>
+  <script>
+    (function () {
+      const buttons = document.querySelectorAll('.category-btn');
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          buttons.forEach((b) => {
+            b.classList.remove('bg-error-container', 'text-on-error-container');
+            b.classList.add('bg-surface-container-lowest', 'text-on-surface');
+            const check = b.querySelector('.check-icon');
+            if (check) check.classList.add('hidden');
+          });
+          btn.classList.remove('bg-surface-container-lowest', 'text-on-surface');
+          btn.classList.add('bg-error-container', 'text-on-error-container');
+          const activeCheck = btn.querySelector('.check-icon');
+          if (activeCheck) activeCheck.classList.remove('hidden');
+        });
+      });
+
+      const confirmBtn = document.getElementById('confirm-transfer-btn');
+      const modal = document.getElementById('transfer-modal');
+      const closeModalBtn = document.getElementById('close-modal-btn');
+
+      if (confirmBtn && modal) {
+        confirmBtn.addEventListener('click', () => modal.classList.remove('hidden'));
+      }
+      if (closeModalBtn && modal) {
+        closeModalBtn.addEventListener('click', () => {
+          modal.classList.add('hidden');
+          goToRoute('todays-queue');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

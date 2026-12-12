@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport">
+  <title>รายได้ &amp; บัญชี • ตุ๊กตุ๊กหัวกบสงขลา</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <style>
+    @layer base {
+      html, body { width: 100%; margin: 0; padding: 0; }
+      body { overscroll-behavior: none; font-family: 'Kanit', 'Plus Jakarta Sans', -apple-system, sans-serif; }
+      .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+      .pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    ::-webkit-scrollbar { display: none; }
+  </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-tertiary-fixed-variant": "#005236",
+            "on-secondary": "#ffffff",
+            "surface-tint": "#3a608d",
+            "tertiary-fixed": "#6ffbbe",
+            "tertiary": "#002b1b",
+            "on-surface-variant": "#42474f",
+            "on-error-container": "#93000a",
+            "primary-fixed-dim": "#a4c9fc",
+            "on-tertiary-fixed": "#002113",
+            "surface-variant": "#e1e3e4",
+            "surface-container-highest": "#e1e3e4",
+            "secondary": "#954a00",
+            "secondary-fixed": "#ffdcc6",
+            "surface-bright": "#f8f9fa",
+            "on-primary-fixed": "#001c38",
+            "primary": "#002546",
+            "inverse-on-surface": "#f0f1f2",
+            "error-container": "#ffdad6",
+            "secondary-container": "#ff850d",
+            "primary-fixed": "#d3e4ff",
+            "on-secondary-fixed-variant": "#713700",
+            "surface-container-low": "#f3f4f5",
+            "on-primary-container": "#81a6d7",
+            "outline": "#737780",
+            "on-surface": "#191c1d",
+            "tertiary-fixed-dim": "#4edea3",
+            "surface-dim": "#d9dadb",
+            "on-primary": "#ffffff",
+            "on-secondary-fixed": "#301400",
+            "on-error": "#ffffff",
+            "secondary-fixed-dim": "#ffb784",
+            "error": "#ba1a1a",
+            "primary-container": "#0d3b66",
+            "surface-container-lowest": "#ffffff",
+            "outline-variant": "#c3c6d0",
+            "background": "#f8f9fa",
+            "on-primary-fixed-variant": "#204874",
+            "inverse-primary": "#a4c9fc",
+            "tertiary-container": "#00432c",
+            "on-background": "#191c1d",
+            "on-tertiary-container": "#14ba82",
+            "surface-container": "#edeeef",
+            "surface": "#f8f9fa",
+            "on-secondary-container": "#602e00",
+            "surface-container-high": "#e7e8e9",
+            "on-tertiary": "#ffffff",
+            "inverse-surface": "#2e3132"
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.5rem",
+            xl: "0.75rem",
+            full: "9999px"
+          },
+          spacing: {
+            "space-sm": "0.5rem",
+            margin: "1rem",
+            "space-xl": "1.75rem",
+            "space-lg": "1.25rem",
+            "space-md": "1rem",
+            gutter: "1rem",
+            "space-xs": "0.25rem"
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface text-on-surface flex flex-col min-h-screen">
+  <header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe">
+    <div class="h-20 px-margin flex items-center justify-between gap-space-sm">
+      <div class="flex items-center gap-space-sm min-w-0">
+        <div class="relative flex items-center justify-center shrink-0">
+          <div class="w-11 h-11 rounded-full bg-primary-container flex items-center justify-center shadow-sm">
+            <span class="material-symbols-outlined text-secondary-fixed text-[24px]">local_taxi</span>
+          </div>
+          <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-tertiary-fixed-dim ring-2 ring-surface-container-lowest"></span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <div class="flex items-center gap-space-xs">
+            <span class="text-[14px] font-bold text-primary truncate">ลุงสมหมาย ใจดี</span>
+            <span class="bg-secondary/10 text-secondary px-1.5 py-0.5 rounded-full font-bold text-[10px] shrink-0">สข 1024</span>
+          </div>
+          <div class="flex items-center gap-space-xs">
+            <span class="text-[13px] text-on-surface-variant truncate">คิว 01 ท่าเมืองเก่า</span>
+            <span class="inline-block w-1 h-1 rounded-full bg-outline-variant"></span>
+            <span class="font-bold text-[10px] text-on-tertiary-container flex items-center gap-0.5 shrink-0">
+              <span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-container animate-pulse"></span>
+              <span>ออนไลน์</span>
+            </span>
+          </div>
+        </div>
+      </div>
+      <div class="flex items-center gap-space-xs shrink-0">
+        <button aria-label="Notifications" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface-variant hover:text-on-surface relative" onclick="appNotify('โบนัสโยกคิว +30 บาท เข้ากระเป๋าเรียบร้อยแล้ว')" type="button">
+          <span class="material-symbols-outlined text-[24px]">notifications</span>
+          <span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-secondary-container"></span>
+        </button>
+        <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-on-primary text-[18px]">person</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex flex-col relative w-full pt-20 pb-24 bg-surface min-h-screen">
+    <div class="flex flex-col w-full px-margin pb-space-xl">
+      <div class="flex flex-col gap-space-sm pt-space-xs">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-space-sm min-w-0">
+            <div class="w-12 h-12 rounded-full bg-secondary-fixed flex items-center justify-center shadow-sm shrink-0">
+              <span class="material-symbols-outlined text-secondary text-[26px]">account_balance_wallet</span>
+            </div>
+            <div class="flex flex-col min-w-0">
+              <h2 class="text-[22px] leading-tight text-primary font-bold truncate">กระเป๋าเงินคนขับ</h2>
+              <span class="text-[14px] text-on-surface-variant font-medium truncate">สหกรณ์ตุ๊กตุ๊กหัวกบสงขลา</span>
+            </div>
+          </div>
+          <button aria-label="ดาวน์โหลดรายงาน" class="h-11 px-3 rounded-xl bg-surface-container flex items-center justify-center gap-1.5 text-primary font-bold text-[14px] active:scale-95 transition-transform border border-outline-variant/30 shrink-0" onclick="appNotify('กำลังเตรียมไฟล์สรุปรายได้ประจำวันสำหรับลุงสมหมาย')" type="button">
+            <span class="material-symbols-outlined text-[22px]">download</span>
+            <span>รายงาน</span>
+          </button>
+        </div>
+
+        <div id="date-pills" class="flex items-center gap-2 overflow-x-auto py-1.5">
+          <button type="button" class="date-pill h-11 px-4 rounded-xl font-bold text-[15px] bg-primary text-on-primary shadow-sm shrink-0 flex items-center justify-center">วันนี้ (24 ต.ค.)</button>
+          <button type="button" class="date-pill h-11 px-4 rounded-xl font-bold text-[15px] bg-surface-container-high text-on-surface shrink-0 hover:bg-surface-variant transition-colors flex items-center justify-center">สัปดาห์นี้</button>
+          <button type="button" class="date-pill h-11 px-4 rounded-xl font-bold text-[15px] bg-surface-container-high text-on-surface shrink-0 hover:bg-surface-variant transition-colors flex items-center justify-center">เดือนนี้</button>
+          <button type="button" onclick="appNotify('เลือกช่วงวันที่ตรวจสอบย้อนหลังได้')" class="h-11 px-3.5 rounded-xl font-bold text-[15px] bg-surface-container-high text-on-surface shrink-0 flex items-center gap-1.5 hover:bg-surface-variant transition-colors">
+            <span class="material-symbols-outlined text-[18px]">calendar_month</span>
+            <span>เลือกวัน</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-space-md rounded-2xl bg-primary-container p-space-md text-on-primary shadow-[0_12px_28px_-6px_rgba(13,59,102,0.28)] relative overflow-hidden border-2 border-primary-fixed/20">
+        <div class="flex items-center justify-between bg-surface-container-lowest/15 backdrop-blur-md rounded-xl p-2.5 mb-2.5 gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-secondary-container animate-pulse"></span>
+            <span class="font-bold text-[15px] text-surface-container-lowest">ยอดรายได้สุทธิวันนี้</span>
+          </div>
+          <button class="h-9 px-3 rounded-full bg-secondary-container hover:bg-secondary text-on-secondary font-bold text-[13px] flex items-center gap-1.5 shadow-sm active:scale-95 transition-transform shrink-0" onclick="speakThai('ยอดรายได้สุทธิวันนี้ 740 บาท จาก 5 เที่ยว ค่าโดยสารปกติ 620 บาท โบนัสโยกคิว 90 บาท ทิปพิเศษ 30 บาท ยอดพร้อมถอน 1,420 บาท', '🔊 สรุปรายได้วันนี้ 740 บาท (พร้อมถอน ฿1,420)')" type="button">
+            <span class="material-symbols-outlined text-[18px]">volume_up</span>
+            <span>กดฟังเสียงสรุป</span>
+          </button>
+        </div>
+
+        <div class="flex items-baseline justify-between mt-1 mb-2 gap-2 flex-wrap">
+          <div class="flex items-baseline gap-2">
+            <span class="text-[52px] leading-none font-extrabold tracking-tight text-surface-container-lowest drop-shadow-sm">฿740</span>
+            <span class="font-bold text-[16px] text-primary-fixed">บาท (5 เที่ยว)</span>
+          </div>
+          <div class="flex items-center gap-1 px-3 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-bold text-[13px] shadow-sm">
+            <span class="material-symbols-outlined text-[16px]">trending_up</span>
+            <span>+18% ทะลุเป้า</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 pt-1">
+          <div class="flex flex-col bg-surface-container-lowest/15 rounded-xl p-2.5 text-center">
+            <span class="font-medium text-[13px] text-primary-fixed">ค่าโดยสารปกติ</span>
+            <span class="text-[22px] font-extrabold text-surface-container-lowest mt-0.5">฿620</span>
+            <span class="font-medium text-[12px] text-primary-fixed-dim">5 เที่ยววิ่ง</span>
+          </div>
+          <div class="flex flex-col bg-surface-container-lowest/15 rounded-xl p-2.5 text-center">
+            <span class="font-medium text-[13px] text-secondary-fixed">โบนัสโยกคิว</span>
+            <span class="text-[22px] font-extrabold text-secondary-fixed mt-0.5">฿90</span>
+            <span class="font-medium text-[12px] text-primary-fixed-dim">3 เคสคิวช่วย</span>
+          </div>
+          <div class="flex flex-col bg-surface-container-lowest/15 rounded-xl p-2.5 text-center">
+            <span class="font-medium text-[13px] text-tertiary-fixed">ทิปพิเศษ</span>
+            <span class="text-[22px] font-extrabold text-tertiary-fixed mt-0.5">฿30</span>
+            <span class="font-medium text-[12px] text-primary-fixed-dim">ลูกค้าชม</span>
+          </div>
+        </div>
+
+        <div class="mt-3 pt-3 bg-surface-container-lowest/20 backdrop-blur-lg rounded-2xl p-3.5 flex flex-col gap-3 border border-white/10">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <div class="w-8 h-8 rounded-full bg-surface-container-lowest/20 flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px] text-secondary-fixed">account_balance_wallet</span>
+              </div>
+              <span class="font-bold text-[16px] text-surface-container-lowest">ยอดกระเป๋าพร้อมถอน</span>
+            </div>
+            <span id="wallet-balance" class="text-[26px] text-surface-container-lowest font-extrabold">฿1,420</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="withdraw-btn" class="flex-1 h-14 bg-secondary-container hover:bg-secondary text-on-secondary rounded-xl font-bold text-[18px] shadow-[0_4px_14px_rgba(247,127,0,0.4)] flex items-center justify-center gap-2 active:scale-[0.98] transition-all" type="button">
+              <span class="material-symbols-outlined text-[24px]">bolt</span>
+              <span>โอนเข้าพร้อมเพย์ทันที</span>
+            </button>
+            <button onclick="appNotify('ประวัติการโอนล่าสุด: โอน ฿1,000 เข้าพร้อมเพย์ 081-992-4123 เมื่อวาน 16:20 น.')" class="h-14 w-14 bg-surface-container-lowest/20 hover:bg-surface-container-lowest/30 text-surface-container-lowest rounded-xl flex items-center justify-center active:scale-[0.98] transition-all shrink-0" title="ประวัติการโอนเงิน" type="button">
+              <span class="material-symbols-outlined text-[24px]">receipt_long</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-space-md rounded-2xl bg-surface-container-lowest p-space-md shadow-[0_2px_8px_-2px_rgba(13,59,102,0.05)] flex flex-col gap-space-sm border border-outline-variant/30">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-xl bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed shrink-0">
+              <span class="material-symbols-outlined text-[24px]">flag_circle</span>
+            </div>
+            <div>
+              <span class="font-bold text-[16px] text-primary block">เป้าหมายกะเช้า (06:00 - 14:00)</span>
+              <span class="font-medium text-[14px] text-on-surface-variant">เหลืออีกเพียง 1 เที่ยว รับโบนัสสะสม</span>
+            </div>
+          </div>
+          <span class="text-[24px] text-secondary font-extrabold">83%</span>
+        </div>
+        <div class="w-full bg-surface-container rounded-full h-4 overflow-hidden p-0.5 border border-outline-variant/30">
+          <div class="bg-gradient-to-r from-secondary-container to-secondary h-full rounded-full transition-all duration-500" style="width: 83%"></div>
+        </div>
+        <div class="grid grid-cols-3 gap-2 pt-1">
+          <div class="flex flex-col items-center justify-center bg-surface-container-low p-2.5 rounded-xl text-center">
+            <div class="flex items-center gap-1 text-secondary">
+              <span class="material-symbols-outlined text-[18px]">star</span>
+              <span class="font-extrabold text-[17px] text-primary">4.95</span>
+            </div>
+            <span class="font-medium text-[13px] text-on-surface-variant mt-0.5">48 รีวิวดีเด่น</span>
+          </div>
+          <div class="flex flex-col items-center justify-center bg-surface-container-low p-2.5 rounded-xl text-center">
+            <div class="flex items-center gap-1 text-primary">
+              <span class="material-symbols-outlined text-[18px]">timer</span>
+              <span class="font-extrabold text-[16px] text-primary">4 ชม. 15น.</span>
+            </div>
+            <span class="font-medium text-[13px] text-on-surface-variant mt-0.5">เวลาขับวันนี้</span>
+          </div>
+          <div class="flex flex-col items-center justify-center bg-surface-container-low p-2.5 rounded-xl text-center">
+            <div class="flex items-center gap-1 text-on-tertiary-container">
+              <span class="material-symbols-outlined text-[18px]">distance</span>
+              <span class="font-extrabold text-[17px] text-primary">18.4</span>
+            </div>
+            <span class="font-medium text-[13px] text-on-surface-variant mt-0.5">กิโลเมตร</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-space-lg flex flex-col gap-space-sm">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-1.5">
+            <h3 class="text-[18px] font-bold text-primary">ประวัติงานวิ่งย้อนหลัง</h3>
+            <span class="w-5 h-5 rounded-full bg-primary-container text-on-primary text-[10px] font-bold flex items-center justify-center">5</span>
+          </div>
+          <button class="text-[12px] font-bold text-secondary hover:text-secondary-container transition-colors flex items-center gap-0.5" onclick="setTripFilter('all')" type="button">
+            <span>ดูทั้งหมด</span>
+            <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2 overflow-x-auto py-0.5">
+          <button type="button" data-filter="all" class="filter-chip px-3 py-1 rounded-full text-[12px] font-bold bg-primary text-on-primary shrink-0 shadow-sm">ทั้งหมด (5)</button>
+          <button type="button" data-filter="single" class="filter-chip px-3 py-1 rounded-full text-[12px] font-bold bg-surface-container text-on-surface-variant shrink-0 hover:bg-surface-container-high transition-colors">เที่ยวเดียว (3)</button>
+          <button type="button" data-filter="tour" class="filter-chip px-3 py-1 rounded-full text-[12px] font-bold bg-surface-container text-on-surface-variant shrink-0 hover:bg-surface-container-high transition-colors">เหมาทัวร์ (1)</button>
+          <button type="button" data-filter="transfer" class="filter-chip px-3 py-1 rounded-full text-[12px] font-bold bg-surface-container text-on-surface-variant shrink-0 hover:bg-surface-container-high transition-colors">โยกคิวฉุกเฉิน (1)</button>
+        </div>
+
+        <div class="flex flex-col gap-space-sm mt-1" id="trip-cards">
+          <div data-category="transfer" class="trip-card rounded-2xl bg-surface-container-lowest p-space-md shadow-[0_2px_8px_-2px_rgba(13,59,102,0.05)] flex flex-col gap-space-sm border border-outline-variant/30">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center text-secondary shrink-0">
+                  <span class="material-symbols-outlined text-[22px]">swap_horizontal_circle</span>
+                </span>
+                <div class="flex flex-col">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="font-bold text-[16px] text-primary">#TK-SK9042</span>
+                    <span class="px-2 py-0.5 rounded-md bg-secondary/10 text-secondary font-bold text-[13px]">โยกคิวฉุกเฉิน</span>
+                  </div>
+                  <span class="font-medium text-[14px] text-on-surface-variant">10:30 น. • คุณพิมพ์ใจ ลิขิตสกุล</span>
+                </div>
+              </div>
+              <div class="flex flex-col items-end shrink-0">
+                <span class="text-[24px] font-extrabold text-on-tertiary-container">+฿30</span>
+                <span class="font-semibold text-[13px] text-tertiary-container/80">ค่าชดเชยเวลา</span>
+              </div>
+            </div>
+            <div class="bg-surface-container-low rounded-xl p-3 flex flex-col gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-secondary-container shrink-0"></span>
+                <span class="font-medium text-[15px] text-on-surface truncate">รับ: ถนนนางงาม (ย่านเมืองเก่าสงขลา)</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-sm bg-primary-container shrink-0"></span>
+                <span class="font-medium text-[15px] text-on-surface truncate">ส่ง: ลานรูปปั้นนางเงือกทอง หาดสมิหลา</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-1">
+              <span class="font-medium text-[13px] text-on-surface-variant flex items-center gap-1">
+                <span class="material-symbols-outlined text-[16px] text-primary">handshake</span>
+                <span>ส่งต่อพี่สุชาติ (คิว 02)</span>
+              </span>
+              <span class="px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-bold text-[12px]">เข้าวอลเล็ตทันที</span>
+            </div>
+          </div>
+
+          <div data-category="single" class="trip-card rounded-2xl bg-surface-container-lowest p-space-md shadow-[0_2px_8px_-2px_rgba(13,59,102,0.05)] flex flex-col gap-space-sm border border-outline-variant/30">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-primary shrink-0">
+                  <span class="material-symbols-outlined text-[22px]">travel_explore</span>
+                </span>
+                <div class="flex flex-col">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="font-bold text-[16px] text-primary">#TK-SK9038</span>
+                    <span class="px-2 py-0.5 rounded-md bg-surface-container text-on-surface font-bold text-[13px]">เที่ยวทั่วไป</span>
+                  </div>
+                  <span class="font-medium text-[14px] text-on-surface-variant">09:00 น. • นักท่องเที่ยวมาเลเซีย (2 ท่าน)</span>
+                </div>
+              </div>
+              <div class="flex flex-col items-end shrink-0">
+                <span class="text-[24px] font-extrabold text-primary">฿60</span>
+                <span class="px-2 py-0.5 rounded bg-primary-fixed/50 text-primary-container font-bold text-[12px]">PromptPay QR</span>
+              </div>
+            </div>
+            <div class="bg-surface-container-low rounded-xl p-3 flex flex-col gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-secondary-container shrink-0"></span>
+                <span class="font-medium text-[15px] text-on-surface truncate">รับ: พิพิธภัณฑ์สถานแห่งชาติสงขลา</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-sm bg-primary-container shrink-0"></span>
+                <span class="font-medium text-[15px] text-on-surface truncate">ส่ง: ซุ้มประตูเมืองเก่าสงขลา</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-1">
+              <div class="flex items-center gap-1 text-secondary font-bold text-[13px]">
+                <span class="material-symbols-outlined text-[18px]">sentiment_very_satisfied</span>
+                <span>ลูกค้าชม: ขับนิ่ม เพลงใต้เพราะ</span>
+              </div>
+              <span class="font-bold text-[14px] text-on-tertiary-container">สำเร็จ (5 ดาว ★)</span>
+            </div>
+          </div>
+
+          <div data-category="single" class="trip-card rounded-2xl bg-surface-container-lowest p-space-md shadow-[0_2px_8px_-2px_rgba(13,59,102,0.05)] flex flex-col gap-space-sm border border-outline-variant/30">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center text-secondary shrink-0">
+                  <span class="material-symbols-outlined text-[22px]">favorite</span>
+                </span>
+                <div class="flex flex-col">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="font-bold text-[16px] text-primary">#TK-SK9035</span>
+                    <span class="px-2 py-0.5 rounded-md bg-secondary-fixed text-on-secondary-fixed font-bold text-[13px]">ผู้โดยสารประจำ</span>
+                  </div>
+                  <span class="font-medium text-[14px] text-on-surface-variant">08:15 น. • ป้ามาลี ตลาดเก้าเส้ง</span>
+                </div>
+              </div>
+              <div class="flex flex-col items-end shrink-0">
+                <span class="text-[24px] font-extrabold text-primary">฿80</span>
+                <span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-bold text-[12px]">เงินสด (รับแล้ว)</span>
+              </div>
+            </div>
+            <div class="bg-surface-container-low rounded-xl p-3 flex flex-col gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-secondary-container shrink-0"></span>
+                <span class="font-medium text-[15px] text-on-surface truncate">รับ: ศาลเจ้ากวนอูสงขลา</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-sm bg-primary-container shrink-0"></span>
+                <span class="font-medium text-[15px] text-on-surface truncate">ส่ง: ท่าเรือเก้าเส้ง (ส่งของสด)</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-1">
+              <span class="font-medium text-[14px] text-on-surface-variant">ระยะทาง 4.2 กม. • 12 นาที</span>
+              <span class="font-bold text-[14px] text-on-tertiary-container">สำเร็จ</span>
+            </div>
+          </div>
+
+          <div data-category="single" class="trip-card rounded-2xl bg-surface-container-lowest p-space-md shadow-[0_2px_8px_-2px_rgba(13,59,102,0.05)] flex flex-col gap-space-sm border border-outline-variant/30">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-primary shrink-0">
+                  <span class="material-symbols-outlined text-[22px]">directions_boat</span>
+                </span>
+                <div class="flex flex-col">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="font-bold text-[16px] text-primary">#TK-SK9031</span>
+                    <span class="px-2 py-0.5 rounded-md bg-surface-container text-on-surface font-bold text-[13px]">รับผู้โดยสารแพ</span>
+                  </div>
+                  <span class="font-medium text-[14px] text-on-surface-variant">07:45 น. • คุณวีระ พาณิชย์</span>
+                </div>
+              </div>
+              <div class="flex flex-col items-end shrink-0">
+                <span class="text-[24px] font-extrabold text-primary">฿80</span>
+                <span class="px-2 py-0.5 rounded bg-primary-fixed/50 text-primary-container font-bold text-[12px]">PromptPay QR</span>
+              </div>
+            </div>
+            <div class="bg-surface-container-low rounded-xl p-3 flex flex-col gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-secondary-container shrink-0"></span>
+                <span class="font-medium text-[15px] text-on-surface truncate">รับ: ท่าแพขนานยนต์ฝั่งสงขลา</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-sm bg-primary-container shrink-0"></span>
+                <span class="font-medium text-[15px] text-on-surface truncate">ส่ง: ตลาดทรัพย์สินพลาซ่า</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-1">
+              <span class="font-medium text-[14px] text-on-surface-variant">ระยะทาง 3.1 กม. • 9 นาที</span>
+              <span class="font-bold text-[14px] text-on-tertiary-container">สำเร็จ</span>
+            </div>
+          </div>
+
+          <div data-category="tour" class="trip-card rounded-2xl bg-surface-container-lowest p-space-md shadow-[0_2px_8px_-2px_rgba(13,59,102,0.05)] flex flex-col gap-space-sm border border-outline-variant/30 opacity-95">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center text-secondary shrink-0">
+                  <span class="material-symbols-outlined text-[22px]">photo_camera</span>
+                </span>
+                <div class="flex flex-col">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="font-bold text-[16px] text-primary">เมื่อวาน (23 ต.ค.)</span>
+                    <span class="px-2 py-0.5 rounded-md bg-secondary-fixed text-on-secondary-fixed font-bold text-[13px]">เหมาทัวร์ (2 ชม.)</span>
+                  </div>
+                  <span class="font-medium text-[14px] text-on-surface-variant">ครอบครัวคุณอรทัย (3 ท่าน)</span>
+                </div>
+              </div>
+              <div class="flex flex-col items-end shrink-0">
+                <span class="text-[26px] font-extrabold text-primary">฿350</span>
+                <span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-bold text-[12px]">โอนเงินเข้าบัญชี</span>
+              </div>
+            </div>
+            <div class="bg-surface-container-low rounded-xl p-3 flex flex-col gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-secondary-container shrink-0"></span>
+                <span class="font-medium text-[15px] text-on-surface truncate">ลิฟต์ขึ้นเขาตังกวน (ไหว้พระเจดีย์)</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-sm bg-primary-container shrink-0"></span>
+                <span class="font-medium text-[15px] text-on-surface truncate">วนรอบหาดชลาทัศน์ แวะถ่ายรูปนางเงือก</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-1">
+              <span class="font-medium text-[14px] text-on-surface-variant">เวลารวม 120 นาที • รวมทิปแล้ว</span>
+              <span class="font-bold text-[14px] text-on-tertiary-container">สำเร็จ (5 ดาว ★)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-space-lg rounded-2xl bg-surface-container p-space-md flex flex-col gap-space-sm border border-outline-variant/30">
+        <div class="flex items-start justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <div class="w-11 h-11 rounded-xl bg-primary-container flex items-center justify-center text-primary-fixed shadow-sm shrink-0">
+              <span class="material-symbols-outlined text-[24px]">assured_workload</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-bold text-[17px] text-primary">กองทุนสวัสดิการ &amp; สหกรณ์</span>
+              <span class="font-medium text-[14px] text-on-surface-variant">สหกรณ์บริการรถยนต์สามล้อสงขลา</span>
+            </div>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-bold text-[12px] shrink-0">หักเรียบร้อย</span>
+        </div>
+
+        <div class="bg-surface-container-lowest rounded-xl p-3.5 flex flex-col gap-2.5 shadow-sm border border-outline-variant/20">
+          <div class="flex items-center justify-between">
+            <span class="font-medium text-[14px] text-on-surface-variant">สมทบฌาปนกิจและประกันภัยคนขับ</span>
+            <span class="font-extrabold text-[16px] text-primary">-฿15.00 / วัน</span>
+          </div>
+          <div class="flex items-center justify-between pt-1 border-t border-surface-container gap-2">
+            <span class="font-medium text-[14px] text-on-surface-variant">สิทธิคงเหลือเดือนนี้</span>
+            <span class="font-bold text-[14px] text-on-tertiary-container text-right">ตรวจสุขภาพฟรี • คูปองน้ำมัน 2 ใบ</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 pt-1">
+          <button onclick="appNotify('ออกใบรับรองรายได้สมาชิกสหกรณ์ #SK-1024 เรียบร้อยแล้ว')" class="flex-1 h-12 rounded-xl bg-surface-container-lowest text-primary font-bold text-[15px] flex items-center justify-center gap-2 shadow-sm active:scale-95 transition-transform border border-outline-variant/40" type="button">
+            <span class="material-symbols-outlined text-[22px]">receipt</span>
+            <span>ใบรับรองรายได้</span>
+          </button>
+          <a class="flex-1 h-12 rounded-xl bg-secondary-fixed text-on-secondary-fixed font-bold text-[15px] flex items-center justify-center gap-2 shadow-sm active:scale-95 transition-transform border border-secondary/30" href="tel:074311000">
+            <span class="material-symbols-outlined text-[22px] text-secondary">call</span>
+            <span>โทรหาเหรัญญิก</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-space-lg mb-space-sm flex flex-col items-center justify-center text-center p-3">
+        <div class="w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center mb-1 text-secondary">
+          <span class="material-symbols-outlined text-[20px]">two_wheeler</span>
+        </div>
+        <span class="text-[11px] text-on-surface-variant font-semibold">ขับขี่ปลอดภัย ปฏิบัติตามกฎคิวท่าเมืองเก่า</span>
+        <span class="text-[13px] text-outline mt-0.5">ขอบคุณที่ร่วมบริการชาวสงขลาและนักท่องเที่ยวด้วยรอยยิ้ม</span>
+      </div>
+    </div>
+  </main>
+
+  <nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface-container-lowest/95 backdrop-blur-xl shadow-[0_-2px_12px_rgba(13,59,102,0.1)] border-t border-outline-variant/40">
+    <div class="flex justify-around items-center h-[68px] px-space-xs">
+      <a class="flex flex-col items-center justify-center flex-1 h-full text-on-surface-variant hover:text-primary transition-colors" data-path="todays-queue" href="index.html">
+        <span class="material-symbols-outlined text-[24px]">format_list_numbered</span>
+        <span class="font-bold text-[13px] mt-0.5 truncate">คิวงานวันนี้</span>
+      </a>
+      <a class="flex flex-col items-center justify-center flex-1 h-full text-on-surface-variant hover:text-primary transition-colors" data-path="available-jobs" href="jobs.html">
+        <span class="material-symbols-outlined text-[24px]">hail</span>
+        <span class="font-bold text-[13px] mt-0.5 truncate">รับงานใหม่</span>
+      </a>
+      <a class="flex flex-col items-center justify-center flex-1 h-full text-on-surface-variant hover:text-primary transition-colors" data-path="incident-and-support" href="incident.html">
+        <span class="material-symbols-outlined text-[24px]">support_agent</span>
+        <span class="font-bold text-[13px] mt-0.5 truncate">แจ้งปัญหา</span>
+      </a>
+      <a aria-current="page" class="flex flex-col items-center justify-center flex-1 h-full text-primary font-extrabold transition-colors" data-path="profile-and-earnings" href="earnings.html">
+        <span class="material-symbols-outlined text-[24px] text-secondary-container" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+        <span class="font-bold text-[13px] mt-0.5 truncate text-primary">รายได้ &amp; บัญชี</span>
+      </a>
+    </div>
+  </nav>
+
+  <script src="assets/app.js"></script>
+  <script>
+    (function () {
+      const datePills = document.querySelectorAll('.date-pill');
+      datePills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          datePills.forEach((p) => {
+            p.className = 'date-pill h-11 px-4 rounded-xl font-bold text-[15px] bg-surface-container-high text-on-surface shrink-0 hover:bg-surface-variant transition-colors flex items-center justify-center';
+          });
+          pill.className = 'date-pill h-11 px-4 rounded-xl font-bold text-[15px] bg-primary text-on-primary shadow-sm shrink-0 flex items-center justify-center';
+          appNotify(`กำลังแสดงข้อมูลช่วงเวลา: ${pill.textContent.trim()}`);
+        });
+      });
+
+      const chips = document.querySelectorAll('.filter-chip');
+      const cards = document.querySelectorAll('.trip-card');
+      window.setTripFilter = function (filter) {
+        chips.forEach((c) => {
+          const active = c.getAttribute('data-filter') === filter;
+          c.className = active
+            ? 'filter-chip px-3 py-1 rounded-full text-[12px] font-bold bg-primary text-on-primary shrink-0 shadow-sm'
+            : 'filter-chip px-3 py-1 rounded-full text-[12px] font-bold bg-surface-container text-on-surface-variant shrink-0 hover:bg-surface-container-high transition-colors';
+        });
+        cards.forEach((card) => {
+          const cat = card.getAttribute('data-category');
+          card.classList.toggle('hidden', filter !== 'all' && cat !== filter);
+        });
+      };
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => setTripFilter(chip.getAttribute('data-filter')));
+      });
+
+      const withdrawBtn = document.getElementById('withdraw-btn');
+      const walletEl = document.getElementById('wallet-balance');
+      if (withdrawBtn && walletEl) {
+        withdrawBtn.addEventListener('click', () => {
+          walletEl.textContent = '฿0';
+          withdrawBtn.disabled = true;
+          withdrawBtn.classList.add('opacity-75');
+          withdrawBtn.innerHTML = '<span class="material-symbols-outlined text-[22px]">check_circle</span> <span>โอนเข้าพร้อมเพย์แล้ว</span>';
+          appNotify('⚡ โอนเงิน ฿1,420 เข้าพร้อมเพย์ 081-992-4123 เรียบร้อยแล้ว');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

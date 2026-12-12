@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport">
+  <title>นำทางระหว่างรอบรถ • ตุ๊กตุ๊กหัวกบสงขลา</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <style>
+    @layer base {
+      html, body { width: 100%; margin: 0; padding: 0; }
+      body { overscroll-behavior: none; font-family: 'Kanit', 'Plus Jakarta Sans', -apple-system, sans-serif; }
+      .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+      .pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    ::-webkit-scrollbar { display: none; }
+  </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-tertiary-fixed-variant": "#005236",
+            "on-secondary": "#ffffff",
+            "surface-tint": "#3a608d",
+            "tertiary-fixed": "#6ffbbe",
+            "tertiary": "#002b1b",
+            "on-surface-variant": "#42474f",
+            "on-error-container": "#93000a",
+            "primary-fixed-dim": "#a4c9fc",
+            "on-tertiary-fixed": "#002113",
+            "surface-variant": "#e1e3e4",
+            "surface-container-highest": "#e1e3e4",
+            "secondary": "#954a00",
+            "secondary-fixed": "#ffdcc6",
+            "surface-bright": "#f8f9fa",
+            "on-primary-fixed": "#001c38",
+            "primary": "#002546",
+            "inverse-on-surface": "#f0f1f2",
+            "error-container": "#ffdad6",
+            "secondary-container": "#ff850d",
+            "primary-fixed": "#d3e4ff",
+            "on-secondary-fixed-variant": "#713700",
+            "surface-container-low": "#f3f4f5",
+            "on-primary-container": "#81a6d7",
+            "outline": "#737780",
+            "on-surface": "#191c1d",
+            "tertiary-fixed-dim": "#4edea3",
+            "surface-dim": "#d9dadb",
+            "on-primary": "#ffffff",
+            "on-secondary-fixed": "#301400",
+            "on-error": "#ffffff",
+            "secondary-fixed-dim": "#ffb784",
+            "error": "#ba1a1a",
+            "primary-container": "#0d3b66",
+            "surface-container-lowest": "#ffffff",
+            "outline-variant": "#c3c6d0",
+            "background": "#f8f9fa",
+            "on-primary-fixed-variant": "#204874",
+            "inverse-primary": "#a4c9fc",
+            "tertiary-container": "#00432c",
+            "on-background": "#191c1d",
+            "on-tertiary-container": "#14ba82",
+            "surface-container": "#edeeef",
+            "surface": "#f8f9fa",
+            "on-secondary-container": "#602e00",
+            "surface-container-high": "#e7e8e9",
+            "on-tertiary": "#ffffff",
+            "inverse-surface": "#2e3132"
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.5rem",
+            xl: "0.75rem",
+            full: "9999px"
+          },
+          spacing: {
+            "space-sm": "0.5rem",
+            margin: "1rem",
+            "space-xl": "1.75rem",
+            "space-lg": "1.25rem",
+            "space-md": "1rem",
+            gutter: "1rem",
+            "space-xs": "0.25rem"
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface text-on-surface flex flex-col min-h-screen">
+  <header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe">
+    <div class="h-16 px-margin flex items-center justify-between gap-space-sm">
+      <div class="flex items-center gap-space-sm min-w-0">
+        <button aria-label="กลับหน้าคิวงาน" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-variant/40 shrink-0" onclick="goToRoute('todays-queue')" type="button">
+          <span class="material-symbols-outlined text-[24px]">arrow_back</span>
+        </button>
+        <h1 class="text-[18px] font-bold text-primary truncate">นำทางระหว่างรอบรถ</h1>
+      </div>
+      <button onclick="goToRoute('profile-and-earnings')" class="w-9 h-9 rounded-full bg-primary flex items-center justify-center shadow-sm shrink-0" type="button" aria-label="โปรไฟล์และรายได้">
+        <span class="material-symbols-outlined text-on-primary text-[18px]">person</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="flex flex-col relative w-full pt-16 pb-10 bg-surface min-h-screen">
+    <div class="flex flex-col w-full pb-safe">
+      <section class="px-margin pt-space-sm pb-space-xs">
+        <div class="flex items-center justify-between bg-surface-container rounded-xl p-space-sm shadow-sm gap-2">
+          <div class="flex items-center gap-space-sm min-w-0">
+            <div class="relative w-10 h-10 rounded-full overflow-hidden bg-primary-container flex-shrink-0">
+              <img class="w-full h-full object-cover" alt="ลุงสมหมาย ใจดี" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwc4m8LATU9CqUtDeiEteLyIZ1Cy-RFqJ8XT1OqoZKX29MfXXU9vD5s56YymlqyDdnvb62s5Y1o7vjyNJBpnIk5MDDAmB2rNK0AZg8CHpSqH9ph_63fi5Mvd3-8ZC-fAxxEJyZH4nw8vXbp27Bwjph3LeNLu4PTSajtq-tmRzHy3cvc3JGU-eEJWV065aKdfHPZl6q-Js7Rjl6t9kG0XxjdgzTPGX17wxoGz1jDFJ8">
+              <span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-tertiary-fixed-dim rounded-full shadow-sm"></span>
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1 flex-wrap">
+                <span class="text-[10px] font-bold text-secondary uppercase tracking-wider">คนขับประจำการ</span>
+                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant">หัวกบ #01 (สข 1024)</span>
+              </div>
+              <p class="text-[16px] font-bold text-primary truncate">ลุงสมหมาย ใจดี</p>
+            </div>
+          </div>
+          <div class="text-right shrink-0">
+            <span class="text-[10px] font-bold text-on-surface-variant block">รหัสงานนำเที่ยว</span>
+            <span class="text-[12px] font-bold text-primary font-mono tracking-tight">#TK-SK9042</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="px-margin my-space-xs">
+        <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+          <div class="flex items-center justify-between mb-space-sm gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="relative flex h-3 w-3 shrink-0">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary-container opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-3 w-3 bg-secondary"></span>
+              </span>
+              <span id="tripStatusLabel" class="text-[13px] font-bold text-secondary truncate">กำลังเดินทางไปจุดรับผู้โดยสาร</span>
+            </div>
+            <span id="tripStepBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant shrink-0">ขั้นที่ 2 จาก 5</span>
+          </div>
+          <div class="grid grid-cols-5 gap-1.5 pt-1">
+            <div class="flex flex-col items-center gap-1">
+              <div class="w-full h-1.5 rounded-full bg-tertiary-container"></div>
+              <div class="flex items-center justify-center w-5 h-5 rounded-full bg-tertiary-container text-on-tertiary text-[11px] font-bold">✓</div>
+              <span class="text-[10px] font-bold text-on-surface text-center truncate w-full">รับงาน</span>
+            </div>
+            <div class="flex flex-col items-center gap-1">
+              <div id="stepBar2" class="w-full h-1.5 rounded-full bg-secondary-container animate-pulse"></div>
+              <div id="stepCircle2" class="flex items-center justify-center w-5 h-5 rounded-full bg-secondary text-on-secondary text-[11px] font-bold ring-2 ring-secondary-fixed">2</div>
+              <span id="stepLabel2" class="text-[10px] text-secondary font-bold text-center truncate w-full">ไปรับ</span>
+            </div>
+            <div class="flex flex-col items-center gap-1">
+              <div id="stepBar3" class="w-full h-1.5 rounded-full bg-surface-container-high"></div>
+              <div id="stepCircle3" class="flex items-center justify-center w-5 h-5 rounded-full bg-surface-container-high text-on-surface-variant text-[11px]">3</div>
+              <span id="stepLabel3" class="text-[10px] font-bold text-outline text-center truncate w-full">ถึงจุดรับ</span>
+            </div>
+            <div class="flex flex-col items-center gap-1">
+              <div id="stepBar4" class="w-full h-1.5 rounded-full bg-surface-container-high"></div>
+              <div id="stepCircle4" class="flex items-center justify-center w-5 h-5 rounded-full bg-surface-container-high text-on-surface-variant text-[11px]">4</div>
+              <span id="stepLabel4" class="text-[10px] font-bold text-outline text-center truncate w-full">ส่งเป้าหมาย</span>
+            </div>
+            <div class="flex flex-col items-center gap-1">
+              <div id="stepBar5" class="w-full h-1.5 rounded-full bg-surface-container-high"></div>
+              <div id="stepCircle5" class="flex items-center justify-center w-5 h-5 rounded-full bg-surface-container-high text-on-surface-variant text-[11px]">5</div>
+              <span id="stepLabel5" class="text-[10px] font-bold text-outline text-center truncate w-full">รับเงิน</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="px-margin my-space-xs">
+        <div class="relative rounded-xl overflow-hidden shadow-sm bg-surface-container-lowest">
+          <div class="w-full h-64 bg-cover bg-center relative" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBkm62fbyNVFQaLEpJsT3rexB7O6WKpUkXZQQBO76yBshBOLIR6V__ReJ1qOhn2nAESsZdQmVWmaOOApi4bQoIhi036jJozMlNArwwk0gaYFky2zzPrlyEQXt4sNLUosqEpxeWxHNCIOWYmstq5pC1_vZI5Qj17nCshv5XsCvt0mAhx_fo3oqMkXZV1VokeTiuE3TQUqtgnQCmYEWaZ-tG6qDowC1pfRDVnPPgcrx3f')">
+            <div class="absolute inset-0 bg-gradient-to-b from-primary/70 via-transparent to-primary/80"></div>
+            <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+              <div class="bg-surface/95 backdrop-blur-md px-3 py-1.5 rounded-full shadow flex items-center gap-2">
+                <span class="material-symbols-outlined text-secondary text-[18px]">near_me</span>
+                <span class="text-[12px] font-bold text-primary">ระยะ 600 ม. • 3 นาที</span>
+              </div>
+              <a class="bg-surface/95 backdrop-blur-md px-3 py-1.5 rounded-full shadow flex items-center gap-1.5 text-primary active:scale-95 transition-transform" href="https://www.google.com/maps/search/?api=1&query=Nang+Ngam+Road+Songkhla" rel="noopener noreferrer" target="_blank">
+                <span class="material-symbols-outlined text-secondary text-[16px]">navigation</span>
+                <span class="text-[10px] text-primary font-bold">เปิด Google Maps</span>
+              </a>
+            </div>
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
+              <div class="px-2 py-0.5 rounded-full bg-secondary text-on-secondary font-bold text-[10px] shadow mb-1">ลุงสมหมาย</div>
+              <div class="relative w-10 h-10 bg-primary rounded-full flex items-center justify-center shadow-lg ring-4 ring-secondary-container/40">
+                <span class="material-symbols-outlined text-on-primary text-[22px]">electric_rickshaw</span>
+              </div>
+            </div>
+            <div class="absolute bottom-3 left-3 right-3 bg-surface/95 backdrop-blur-md px-3 py-1.5 rounded-lg shadow flex items-center gap-2">
+              <span class="material-symbols-outlined text-tertiary-container text-[18px] shrink-0">storefront</span>
+              <span class="text-[11px] font-semibold text-on-surface truncate">จุดรับ: ถนนนางงาม ย่านเมืองเก่าสงขลา (หน้าร้านไอติมโอ่ง)</span>
+            </div>
+          </div>
+
+          <div class="p-space-lg bg-primary text-on-primary flex items-center justify-between shadow-md gap-2">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-16 h-16 rounded-xl bg-secondary flex items-center justify-center text-on-secondary shadow-md flex-shrink-0">
+                <span class="material-symbols-outlined text-[40px]">turn_right</span>
+              </div>
+              <div class="min-w-0">
+                <span class="text-[15px] text-secondary-fixed block font-bold">อีก 250 เมตร</span>
+                <p class="text-[24px] sm:text-[26px] text-on-primary leading-tight font-bold">เลี้ยวขวาเข้า ถนนนางงาม</p>
+              </div>
+            </div>
+            <div class="text-right pl-2 shrink-0">
+              <span class="text-[10px] font-bold text-secondary-fixed block">มุ่งหน้า</span>
+              <span class="text-[16px] text-on-primary font-bold">ย่านเมืองเก่า</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="px-margin my-space-xs">
+        <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+          <div class="flex items-start gap-3 pb-space-sm">
+            <div class="relative w-14 h-14 rounded-xl overflow-hidden bg-surface-container-high flex-shrink-0">
+              <img class="w-full h-full object-cover" alt="คุณพิมพ์ใจ ลิขิตสกุล" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWD-kByB1c0E6jPoEcc6CTx91ZmlNgqDDKNyvdmm_i7-xLfDLmsLKJUSO1TMY0N6WitPamSoyIXUuMwaGb7VeTWTJuVUbdP-ykLOOvHzfJRvanNS0MYxG7vFMYroyL4gUZUcHsRAyJeizmPzTf5Wv9XbgS_gXshZaT3KRxDE1okmsTMKHoRXBjBek7H4mlxixIEs3TrEQlYjuG8zgcS2HugzNEyWnnnRtue4z_XQ2Z">
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="text-[17px] font-bold text-primary truncate">คุณพิมพ์ใจ ลิขิตสกุล</h2>
+                <div class="flex items-center gap-1 bg-surface-container px-2 py-0.5 rounded-full shrink-0">
+                  <span class="material-symbols-outlined text-secondary text-[14px]">star</span>
+                  <span class="text-[11px] font-bold text-on-surface">4.9</span>
+                </div>
+              </div>
+              <p class="text-[13px] text-on-surface-variant flex items-center gap-1 mt-0.5">
+                <span class="material-symbols-outlined text-[16px] shrink-0">groups</span>
+                <span class="truncate">3 ท่าน • ผู้ใหญ่ 2 เด็ก 1, กระเป๋าใบเล็ก 1 ใบ</span>
+              </p>
+              <div class="mt-1 flex items-center gap-1 text-primary">
+                <span class="material-symbols-outlined text-[14px] shrink-0">signpost</span>
+                <span class="text-[12px] font-bold text-primary truncate">ปลายทาง: หาดสมิหลา (ลานจอดหน้าลานรูปปั้นนางเงือกทอง)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-surface-container-low rounded-lg p-space-sm mb-space-sm flex items-start gap-2">
+            <span class="material-symbols-outlined text-secondary text-[18px] flex-shrink-0 mt-0.5">chat_bubble</span>
+            <div class="flex-1">
+              <span class="text-[11px] font-bold text-on-surface-variant block">ข้อความกำกับจากผู้โดยสาร:</span>
+              <p class="text-[14px] text-primary font-medium">"รอหน้าร้านไอติมโอ่ง ป้ายซอย 2 ฝั่งร่มแดงค่ะ"</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-2 pt-1">
+            <a class="w-full h-16 rounded-xl bg-tertiary-container text-on-tertiary flex items-center justify-center gap-3 shadow-md active:scale-95 transition-transform ring-4 ring-tertiary-container/30" href="tel:0819924123">
+              <span class="material-symbols-outlined text-[32px] text-tertiary-fixed">call</span>
+              <span class="text-[20px] font-bold tracking-wide">โทรหาลูกค้า (โทรด่วน)</span>
+            </a>
+            <button class="w-full h-11 rounded-lg bg-surface-container text-primary text-[14px] font-bold flex items-center justify-center gap-2 active:scale-95 transition-transform" onclick="appNotify('ส่งข้อความ: "ลุงสมหมายกำลังเลี้ยวเข้าถนนนางงาม ใกล้ถึงหน้าร้านไอติมโอ่งแล้วครับ"')" type="button">
+              <span class="material-symbols-outlined text-[20px] text-primary">chat</span>
+              <span>ส่งข้อความด่วน</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="px-margin my-space-xs">
+        <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg bg-primary-fixed flex items-center justify-center text-on-primary-fixed shrink-0">
+              <span class="material-symbols-outlined text-[22px]">payments</span>
+            </div>
+            <div>
+              <span class="text-[12px] font-medium text-on-surface-variant block">ค่าโดยสารตามระยะทาง</span>
+              <div class="flex items-baseline gap-1">
+                <span class="text-[36px] font-bold text-primary leading-none">฿80</span>
+                <span class="text-[13px] text-on-surface-variant">(รวม 3 ท่าน)</span>
+              </div>
+              <span class="text-[12px] font-bold text-on-tertiary-container block">เงินสด หรือ สแกน PromptPay QR ลุงสมหมาย</span>
+            </div>
+          </div>
+          <button class="px-3 py-2 rounded-lg bg-surface-container-high text-primary text-[12px] font-bold flex items-center gap-1.5 active:scale-95 transition-transform shrink-0" id="toggleQrModal" type="button">
+            <span class="material-symbols-outlined text-[18px]">qr_code_2</span>
+            <span>QR ลุงสมหมาย</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="px-margin pt-space-xs pb-space-sm">
+        <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-md">
+          <div class="relative w-full h-16 bg-surface-container-high rounded-full p-1.5 flex items-center select-none overflow-hidden touch-none ring-2 ring-secondary/20 shadow-inner" id="sliderTrack">
+            <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+              <span id="sliderLabel" class="text-[17px] sm:text-[18px] text-primary font-bold tracking-wide flex items-center gap-1.5">
+                <span>สไลด์ยืนยัน "ถึงจุดรับแล้ว"</span>
+                <span class="material-symbols-outlined text-[22px] text-secondary">fast_forward</span>
+              </span>
+            </div>
+            <div class="absolute top-0 bottom-0 left-0 bg-secondary rounded-full w-14 transition-all duration-75" id="sliderFill"></div>
+            <div class="relative z-10 w-14 h-14 rounded-full bg-secondary text-on-secondary shadow-lg flex items-center justify-center cursor-grab active:cursor-grabbing transition-transform active:scale-95 ring-4 ring-secondary-fixed" id="sliderThumb">
+              <span class="material-symbols-outlined text-[32px]" id="sliderIcon">arrow_forward</span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between mt-space-md pt-space-xs gap-2">
+            <button class="flex items-center gap-1.5 text-error text-[12px] font-bold py-1.5 px-2 rounded-lg hover:bg-error-container/20 active:scale-95 transition-transform" onclick="confirmCancelTrip()" type="button">
+              <span class="material-symbols-outlined text-[18px]">person_off</span>
+              <span>ผู้โดยสารไม่มา / ยกเลิก</span>
+            </button>
+            <button class="flex items-center gap-1.5 text-secondary text-[12px] font-bold py-1.5 px-2 rounded-lg hover:bg-secondary-fixed/40 active:scale-95 transition-transform" onclick="goToRoute('incident-and-support')" type="button">
+              <span class="material-symbols-outlined text-[18px]">share_location</span>
+              <span>แจ้งปัญหากลางทาง / ส่งคิวต่อ</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <div class="fixed inset-0 z-50 bg-primary/60 backdrop-blur-sm hidden items-center justify-center p-margin" id="qrModal">
+        <div class="bg-surface-container-lowest rounded-xl max-w-sm w-full p-space-lg shadow-xl text-center">
+          <div class="flex items-center justify-between mb-space-sm">
+            <h3 class="text-[18px] font-bold text-primary">พร้อมเพย์คนขับ (PromptPay)</h3>
+            <button class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-on-surface" id="closeQrModal" type="button">
+              <span class="material-symbols-outlined text-[20px]">close</span>
+            </button>
+          </div>
+          <p class="text-[13px] text-on-surface-variant mb-space-md">ยอดชำระทริปนี้: ฿80 (สแกนรับเงินเข้าบัญชี ลุงสมหมาย ใจดี)</p>
+          <div class="w-48 h-48 mx-auto bg-surface-container rounded-xl overflow-hidden p-2 flex items-center justify-center shadow-inner">
+            <img class="w-full h-full object-contain" alt="PromptPay QR Code ลุงสมหมาย" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjjTCTXT7EKXyEhMlzHTsN1B2hyWbVf_5znywA27HCkgyUc9S_hDf0ULYOzQdKJ2VWImfKKiHsIf6kXeL0nXZEzxh--Zr7360YXBSErGjX50lTcb5nlLggRypG1ZkPXdF8_ZECCaQXd8KqyNGPeLugFCnukXtNz2kpwerFcIOJg-uByCnT-THPe0KSbTPtPawJ0S5TtQ9yQBbGVXhTGVRsLNNf-4Zq6WuUr31rM_ni">
+          </div>
+          <p class="text-[12px] font-bold text-primary mt-space-sm font-mono">081-992-4123 (พร้อมเพย์)</p>
+          <button class="mt-space-md w-full h-11 bg-primary text-on-primary rounded-lg text-[14px] font-bold" id="doneQrBtn" type="button">
+            ปิดหน้าต่าง QR Code
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="assets/app.js"></script>
+  <script>
+    (function initSlideAction() {
+      const track = document.getElementById('sliderTrack');
+      const thumb = document.getElementById('sliderThumb');
+      const fill = document.getElementById('sliderFill');
+      const icon = document.getElementById('sliderIcon');
+      const sliderLabel = document.getElementById('sliderLabel');
+
+      if (!track || !thumb || !fill) return;
+
+      let isDragging = false;
+      let completed = false;
+      let startX = 0;
+      let maxTranslate = 0;
+
+      function updateBounds() {
+        maxTranslate = Math.max(0, track.clientWidth - thumb.clientWidth - 12);
+      }
+
+      window.addEventListener('resize', updateBounds);
+      updateBounds();
+
+      function onStart(e) {
+        if (completed) return;
+        isDragging = true;
+        startX = e.type.includes('touch') ? e.touches[0].clientX : e.clientX;
+        thumb.style.transition = 'none';
+        fill.style.transition = 'none';
+      }
+
+      function onMove(e) {
+        if (!isDragging || completed) return;
+        const currentX = e.type.includes('touch') ? e.touches[0].clientX : e.clientX;
+        let deltaX = Math.max(0, Math.min(currentX - startX, maxTranslate));
+
+        thumb.style.transform = `translateX(${deltaX}px)`;
+        fill.style.width = `${deltaX + thumb.clientWidth}px`;
+
+        if (maxTranslate > 0 && deltaX >= maxTranslate * 0.92) {
+          completeSlide();
+        }
+      }
+
+      function onEnd() {
+        if (!isDragging || completed) return;
+        isDragging = false;
+        thumb.style.transition = 'transform 0.2s ease-out';
+        fill.style.transition = 'width 0.2s ease-out';
+        thumb.style.transform = 'translateX(0px)';
+        fill.style.width = '3.5rem';
+      }
+
+      function completeSlide() {
+        isDragging = false;
+        completed = true;
+        thumb.style.transition = 'transform 0.2s ease-out';
+        fill.style.transition = 'width 0.2s ease-out';
+        thumb.style.transform = `translateX(${maxTranslate}px)`;
+        fill.style.width = '100%';
+        fill.classList.remove('bg-secondary');
+        fill.classList.add('bg-tertiary-container');
+        thumb.classList.remove('bg-secondary');
+        thumb.classList.add('bg-tertiary-container');
+        icon.textContent = 'check';
+        if (sliderLabel) sliderLabel.innerHTML = '<span class="text-on-tertiary font-extrabold">ถึงจุดรับหน้าร้านไอติมโอ่งแล้ว ✓</span>';
+
+        document.getElementById('tripStatusLabel').textContent = 'ถึงจุดรับหน้าร้านไอติมโอ่งแล้ว';
+        document.getElementById('tripStepBadge').textContent = 'ขั้นที่ 3 จาก 5';
+        document.getElementById('stepBar3').className = 'w-full h-1.5 rounded-full bg-tertiary-container';
+        document.getElementById('stepCircle3').className = 'flex items-center justify-center w-5 h-5 rounded-full bg-tertiary-container text-on-tertiary text-[11px] font-bold';
+        document.getElementById('stepCircle3').textContent = '✓';
+        document.getElementById('stepLabel3').className = 'text-[10px] font-bold text-tertiary-container text-center truncate w-full';
+
+        if (navigator.vibrate) navigator.vibrate([40, 60, 40]);
+        appNotify('🎉 บันทึกสถานะ: ถึงจุดรับหน้าร้านไอติมโอ่งแล้ว! แจ้งเตือนคุณพิมพ์ใจเรียบร้อย');
+      }
+
+      thumb.addEventListener('mousedown', onStart);
+      window.addEventListener('mousemove', onMove);
+      window.addEventListener('mouseup', onEnd);
+      thumb.addEventListener('touchstart', onStart, { passive: true });
+      window.addEventListener('touchmove', onMove, { passive: true });
+      window.addEventListener('touchend', onEnd);
+    })();
+
+    const qrModal = document.getElementById('qrModal');
+    const toggleBtn = document.getElementById('toggleQrModal');
+    const closeBtn = document.getElementById('closeQrModal');
+    const doneBtn = document.getElementById('doneQrBtn');
+
+    function openQr() {
+      qrModal.classList.remove('hidden');
+      qrModal.classList.add('flex');
+    }
+    function closeQr() {
+      qrModal.classList.add('hidden');
+      qrModal.classList.remove('flex');
+    }
+    if (toggleBtn) toggleBtn.addEventListener('click', openQr);
+    if (closeBtn) closeBtn.addEventListener('click', closeQr);
+    if (doneBtn) doneBtn.addEventListener('click', closeQr);
+
+    window.confirmCancelTrip = function () {
+      appNotify('บันทึกคำขอแจ้งผู้โดยสารไม่มาตามนัดเรียบร้อย ระบบกำลังจัดคิวชดเชยให้ที่สถานีถนนนางงาม');
+    };
+  </script>
+</body>
+</html>

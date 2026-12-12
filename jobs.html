@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport">
+  <title>รับงานใหม่ • ตุ๊กตุ๊กหัวกบสงขลา</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <style>
+    @layer base {
+      html, body { width: 100%; margin: 0; padding: 0; }
+      body { overscroll-behavior: none; font-family: 'Kanit', 'Plus Jakarta Sans', -apple-system, sans-serif; }
+      .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+      .pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    ::-webkit-scrollbar { display: none; }
+  </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-tertiary-fixed-variant": "#005236",
+            "on-secondary": "#ffffff",
+            "surface-tint": "#3a608d",
+            "tertiary-fixed": "#6ffbbe",
+            "tertiary": "#002b1b",
+            "on-surface-variant": "#42474f",
+            "on-error-container": "#93000a",
+            "primary-fixed-dim": "#a4c9fc",
+            "on-tertiary-fixed": "#002113",
+            "surface-variant": "#e1e3e4",
+            "surface-container-highest": "#e1e3e4",
+            "secondary": "#954a00",
+            "secondary-fixed": "#ffdcc6",
+            "surface-bright": "#f8f9fa",
+            "on-primary-fixed": "#001c38",
+            "primary": "#002546",
+            "inverse-on-surface": "#f0f1f2",
+            "error-container": "#ffdad6",
+            "secondary-container": "#ff850d",
+            "primary-fixed": "#d3e4ff",
+            "on-secondary-fixed-variant": "#713700",
+            "surface-container-low": "#f3f4f5",
+            "on-primary-container": "#81a6d7",
+            "outline": "#737780",
+            "on-surface": "#191c1d",
+            "tertiary-fixed-dim": "#4edea3",
+            "surface-dim": "#d9dadb",
+            "on-primary": "#ffffff",
+            "on-secondary-fixed": "#301400",
+            "on-error": "#ffffff",
+            "secondary-fixed-dim": "#ffb784",
+            "error": "#ba1a1a",
+            "primary-container": "#0d3b66",
+            "surface-container-lowest": "#ffffff",
+            "outline-variant": "#c3c6d0",
+            "background": "#f8f9fa",
+            "on-primary-fixed-variant": "#204874",
+            "inverse-primary": "#a4c9fc",
+            "tertiary-container": "#00432c",
+            "on-background": "#191c1d",
+            "on-tertiary-container": "#14ba82",
+            "surface-container": "#edeeef",
+            "surface": "#f8f9fa",
+            "on-secondary-container": "#602e00",
+            "surface-container-high": "#e7e8e9",
+            "on-tertiary": "#ffffff",
+            "inverse-surface": "#2e3132"
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.5rem",
+            xl: "0.75rem",
+            full: "9999px"
+          },
+          spacing: {
+            "space-sm": "0.5rem",
+            margin: "1rem",
+            "space-xl": "1.75rem",
+            "space-lg": "1.25rem",
+            "space-md": "1rem",
+            gutter: "1rem",
+            "space-xs": "0.25rem"
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface text-on-surface flex flex-col min-h-screen">
+  <header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe">
+    <div class="h-20 px-margin flex items-center justify-between gap-space-sm">
+      <div class="flex items-center gap-space-sm min-w-0">
+        <div class="relative flex items-center justify-center shrink-0">
+          <div class="w-11 h-11 rounded-full bg-primary-container flex items-center justify-center shadow-sm">
+            <span class="material-symbols-outlined text-secondary-fixed text-[24px]">local_taxi</span>
+          </div>
+          <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-tertiary-fixed-dim ring-2 ring-surface-container-lowest"></span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <div class="flex items-center gap-space-xs">
+            <span class="text-[14px] font-bold text-primary truncate">ลุงสมหมาย ใจดี</span>
+            <span class="bg-secondary/10 text-secondary px-1.5 py-0.5 rounded-full font-bold text-[10px] shrink-0">สข 1024</span>
+          </div>
+          <div class="flex items-center gap-space-xs">
+            <span class="text-[13px] text-on-surface-variant truncate">คิว 01 ท่าเมืองเก่า</span>
+            <span class="inline-block w-1 h-1 rounded-full bg-outline-variant"></span>
+            <span class="font-bold text-[10px] text-on-tertiary-container flex items-center gap-0.5 shrink-0">
+              <span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-container animate-pulse"></span>
+              <span>ออนไลน์</span>
+            </span>
+          </div>
+        </div>
+      </div>
+      <div class="flex items-center gap-space-xs shrink-0">
+        <button aria-label="Notifications" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface-variant hover:text-on-surface relative" onclick="appNotify('งานรหัส #TK-SK9042 ล็อคสิทธิ์สำหรับคิวที่ 1')" type="button">
+          <span class="material-symbols-outlined text-[24px]">notifications</span>
+          <span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-secondary-container"></span>
+        </button>
+        <button onclick="goToRoute('profile-and-earnings')" class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shadow-sm" type="button" aria-label="บัญชีคนขับ">
+          <span class="material-symbols-outlined text-on-primary text-[18px]">person</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex flex-col relative w-full pt-20 pb-24 bg-surface min-h-screen">
+    <div class="flex flex-col w-full px-margin space-y-space-md pt-2 pb-space-xl">
+      <!-- Live Dispatch Tracker -->
+      <div class="relative overflow-hidden rounded-xl bg-primary text-on-primary p-space-md shadow-md">
+        <div class="absolute -right-6 -bottom-6 w-36 h-36 rounded-full bg-secondary-container/20 blur-2xl pointer-events-none"></div>
+        <div class="relative z-10 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-space-sm min-w-0">
+            <div class="relative flex items-center justify-center w-11 h-11 rounded-full bg-primary-container text-secondary-fixed shrink-0">
+              <span class="material-symbols-outlined text-[24px]">assignment_turned_in</span>
+              <span class="absolute inset-0 rounded-full bg-secondary-container/40 animate-ping"></span>
+            </div>
+            <div class="flex flex-col min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[10px] font-bold text-secondary-fixed uppercase tracking-wider">ระบบจัดสรรงานอัตโนมัติตามลำดับ</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-dim animate-pulse"></span>
+              </div>
+              <span class="text-[16px] font-semibold text-on-primary truncate">งานที่ส่งถึงคุณโดยตรง (คิวที่ 1 ท่าเมืองเก่า)</span>
+            </div>
+          </div>
+          <div class="text-right shrink-0">
+            <span class="text-[20px] font-bold text-secondary-container">คิว #1</span>
+            <span class="block text-[10px] font-bold text-on-primary-container">สิทธิ์รับงานก่อน</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Direct FIFO Banner -->
+      <div class="flex items-center justify-between bg-secondary-fixed/50 px-3.5 py-2 rounded-xl text-on-secondary-fixed gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="material-symbols-outlined text-[20px] text-secondary shrink-0">lock_clock</span>
+          <span class="text-[12px] font-semibold truncate">ล็อคสิทธิ์สำหรับคิวคุณโดยเฉพาะ (Direct FIFO Assignment)</span>
+        </div>
+        <span class="px-2 py-0.5 rounded-full bg-secondary text-on-secondary font-bold text-[10px] shrink-0">สิทธิ์ 1 เดียว</span>
+      </div>
+
+      <!-- Card 1: Urgent Direct Job -->
+      <div class="relative overflow-hidden rounded-xl bg-surface-container-lowest p-space-md shadow-md transition-all border border-secondary-container/30">
+        <div class="flex items-center justify-between mb-space-sm">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container text-on-primary">
+            <span class="material-symbols-outlined text-[18px] text-secondary-fixed" style="font-variation-settings: 'FILL' 1;">verified</span>
+            <span class="text-[14px] font-bold">#TK-SK9042</span>
+          </div>
+          <div class="flex items-center gap-1.5 bg-error-container/80 px-3.5 py-1.5 rounded-full text-on-error-container shadow-sm">
+            <span class="material-symbols-outlined text-[20px] text-error">timer</span>
+            <span class="text-[14px] font-bold text-error" id="urgent-timer">เหลือเวลา 45 วินาที</span>
+          </div>
+        </div>
+
+        <div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden mb-space-md">
+          <div id="urgent-progress" class="bg-secondary-container h-full rounded-full transition-all duration-1000" style="width: 100%;"></div>
+        </div>
+
+        <div class="flex items-center justify-between p-3 rounded-xl bg-secondary-fixed/50 border border-secondary/20 text-on-secondary-fixed mb-space-md gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="material-symbols-outlined text-secondary text-[24px] shrink-0">verified_user</span>
+            <p class="text-[15px] font-bold text-on-secondary-fixed leading-tight">คิวที่ 1 ท่าเมืองเก่า • ล็อคงานให้คุณ</p>
+          </div>
+          <button type="button" onclick="speakThai('งานใหม่รหัส เอสเค 9042 คุณพิมพ์ใจ 3 ท่าน รับที่ถนนนางงาม หน้าร้านไอติมโอ่ง ไปส่งหาดสมิหลา ค่าโดยสาร 80 บาท', '🔊 กำลังอ่านรายละเอียดงานใหม่')" class="flex items-center gap-1 px-3 py-1.5 rounded-full bg-surface-container-lowest text-primary shadow-sm active:scale-95 transition-transform border border-primary/20 shrink-0">
+            <span class="material-symbols-outlined text-secondary text-[22px]">volume_up</span>
+            <span class="text-[12px] font-bold text-primary">ฟังเสียงอ่านงาน</span>
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between mb-space-md bg-surface-container-low p-space-sm rounded-xl border border-outline-variant/40">
+          <div>
+            <span class="block text-[12px] text-on-surface-variant font-medium">ค่าโดยสารสุทธิ</span>
+            <div class="flex items-baseline gap-2">
+              <span class="text-[36px] font-bold text-secondary leading-none">฿80</span>
+              <span class="text-[12px] text-primary font-bold bg-surface-container px-2 py-0.5 rounded-md">เงินสด / PromptPay</span>
+            </div>
+            <div class="flex items-center gap-1 text-on-surface-variant mt-1">
+              <span class="material-symbols-outlined text-[18px] text-secondary">schedule</span>
+              <span class="text-[14px] text-secondary font-bold">เวลานัด: 10:30 น.</span>
+            </div>
+          </div>
+          <div class="text-right pl-2 border-l border-outline-variant/50">
+            <div class="flex items-center justify-end gap-1 text-primary">
+              <span class="material-symbols-outlined text-[22px]">group</span>
+              <span class="text-[18px] font-bold">3 ท่าน</span>
+            </div>
+            <span class="text-[16px] font-bold text-on-surface truncate block mt-0.5">คุณพิมพ์ใจ</span>
+            <span class="text-[12px] text-on-surface-variant block font-medium">(ผู้ใหญ่ 2 เด็ก 1)</span>
+          </div>
+        </div>
+
+        <div class="space-y-space-md mb-space-lg bg-surface-container-lowest p-space-sm rounded-xl border border-surface-container-high">
+          <div class="flex items-start gap-space-sm">
+            <div class="flex flex-col items-center mt-1">
+              <span class="w-4 h-4 rounded-full bg-secondary-container ring-4 ring-secondary-container/20"></span>
+              <span class="w-1 h-11 bg-surface-variant my-0.5 rounded-full"></span>
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between mb-0.5 gap-2">
+                <span class="text-[12px] font-bold text-on-surface-variant">จุดรับผู้โดยสาร</span>
+                <span class="text-[12px] text-on-tertiary-container font-bold bg-tertiary-container/10 px-2 py-0.5 rounded-full">2.4 กม. (8 นาที)</span>
+              </div>
+              <p class="text-[20px] font-bold text-on-surface leading-tight">ถนนนางงาม ย่านเมืองเก่า</p>
+              <p class="text-[16px] font-semibold text-secondary mt-0.5">(หน้าร้านไอติมโอ่ง)</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-space-sm">
+            <div class="flex flex-col items-center mt-0.5">
+              <span class="w-4 h-4 rounded-md bg-primary-container ring-4 ring-primary-container/20"></span>
+            </div>
+            <div class="min-w-0 flex-1">
+              <span class="text-[12px] font-bold text-on-surface-variant block mb-0.5">จุดส่งปลายทาง</span>
+              <p class="text-[20px] font-bold text-primary leading-tight">หาดสมิหลา</p>
+              <p class="text-[16px] font-semibold text-on-surface-variant mt-0.5">(ลานรูปปั้นนางเงือกทอง)</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-space-sm">
+          <button class="w-full h-16 rounded-xl bg-secondary-container text-on-secondary text-[20px] font-bold flex items-center justify-center gap-2 shadow-lg shadow-secondary-container/40 active:scale-[0.98] transition-transform" id="accept-urgent-btn" type="button">
+            <span class="material-symbols-outlined text-[28px]">check_circle</span>
+            <span>ยอมรับงานนี้ (กดรับ)</span>
+            <span class="w-2.5 h-2.5 rounded-full bg-white animate-ping ml-1"></span>
+          </button>
+          <button id="skip-urgent-btn" class="w-full h-11 rounded-lg bg-surface-container text-on-surface-variant text-[14px] font-semibold flex items-center justify-center gap-1.5 active:scale-[0.98] transition-transform border border-outline-variant/30" type="button">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+            <span>สละสิทธิ์ / ส่งต่อคิวถัดไป (ข้าม)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Standby Queue Section -->
+      <div class="flex items-center justify-between pt-1 gap-2">
+        <div class="flex items-center gap-1.5 min-w-0">
+          <span class="material-symbols-outlined text-primary text-[20px] shrink-0">format_list_numbered</span>
+          <span class="text-[16px] font-bold text-primary truncate">ลำดับคิวรถรอบริการที่ท่าเมืองเก่า</span>
+          <span class="text-[10px] text-on-tertiary-container bg-tertiary-container/10 px-2 py-0.5 rounded-full font-semibold shrink-0">(Live)</span>
+        </div>
+        <span class="text-[10px] font-bold text-on-surface-variant flex items-center gap-1 shrink-0">
+          <span class="w-2 h-2 rounded-full bg-on-tertiary-container animate-pulse"></span> โปร่งใส
+        </span>
+      </div>
+
+      <div class="rounded-xl bg-surface-container-lowest p-space-md shadow-sm divide-y divide-surface-container">
+        <div class="flex items-center justify-between py-2.5 bg-primary/5 -mx-space-md px-space-md rounded-lg mb-1 border-l-4 border-primary">
+          <div class="flex items-center gap-space-sm">
+            <div class="w-8 h-8 rounded-full bg-primary text-on-primary font-bold flex items-center justify-center text-[12px] shadow-sm">1</div>
+            <div class="flex flex-col">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[13px] text-primary font-bold">ลุงสมหมาย ใจดี (คุณ)</span>
+                <span class="bg-secondary/10 text-secondary px-1.5 py-0.2 rounded-full font-bold text-[10px]">สข 1024</span>
+              </div>
+              <span class="text-[12px] text-secondary font-medium">กำลังรับข้อเสนองานล่าสุด • รอการตัดสินใจ</span>
+            </div>
+          </div>
+          <span class="text-[10px] px-2 py-1 rounded-full bg-secondary-container text-on-secondary-container font-semibold shrink-0">คิวของคุณ</span>
+        </div>
+
+        <div class="flex items-center justify-between py-2.5">
+          <div class="flex items-center gap-space-sm">
+            <div class="w-8 h-8 rounded-full bg-surface-container text-on-surface-variant font-bold flex items-center justify-center text-[12px]">2</div>
+            <div class="flex flex-col">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[13px] font-semibold text-on-surface">น้าแดง สุขุมวิท</span>
+                <span class="bg-surface-container-high text-on-surface-variant px-1.5 py-0.2 rounded-full font-bold text-[10px]">สข 0892</span>
+              </div>
+              <span class="text-[12px] text-on-surface-variant">สแตนด์บายคิวถัดไป (จอดศาลาท่าเรือ)</span>
+            </div>
+          </div>
+          <span class="text-[11px] font-semibold text-on-surface-variant shrink-0">ลำดับถัดไป</span>
+        </div>
+
+        <div class="flex items-center justify-between py-2.5">
+          <div class="flex items-center gap-space-sm">
+            <div class="w-8 h-8 rounded-full bg-surface-container text-on-surface-variant font-bold flex items-center justify-center text-[12px]">3</div>
+            <div class="flex flex-col">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[13px] font-semibold text-on-surface">ลุงดำรง บุญส่ง</span>
+                <span class="bg-surface-container-high text-on-surface-variant px-1.5 py-0.2 rounded-full font-bold text-[10px]">สข 1145</span>
+              </div>
+              <span class="text-[12px] text-on-surface-variant">สแตนด์บาย (หน้าร้านแต้ฮั่วเชียง)</span>
+            </div>
+          </div>
+          <span class="text-[11px] font-semibold text-on-surface-variant shrink-0">คิวที่ 3</span>
+        </div>
+
+        <div class="flex items-center justify-between py-2.5">
+          <div class="flex items-center gap-space-sm">
+            <div class="w-8 h-8 rounded-full bg-surface-container text-on-surface-variant font-bold flex items-center justify-center text-[12px]">4</div>
+            <div class="flex flex-col">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[13px] font-semibold text-on-surface">พี่มนัส หาดใหญ่</span>
+                <span class="bg-surface-container-high text-on-surface-variant px-1.5 py-0.2 rounded-full font-bold text-[10px]">สข 0431</span>
+              </div>
+              <span class="text-[12px] text-on-surface-variant">เพิ่งเข้าท่า (เติมแก๊สเสร็จสิ้น)</span>
+            </div>
+          </div>
+          <span class="text-[11px] font-semibold text-on-surface-variant shrink-0">คิวที่ 4</span>
+        </div>
+      </div>
+
+      <!-- Dispatch Rules -->
+      <div class="flex items-start gap-space-sm p-space-md rounded-xl bg-surface-container text-on-surface-variant">
+        <span class="material-symbols-outlined text-primary text-[20px] shrink-0 mt-0.5">gavel</span>
+        <div class="min-w-0">
+          <span class="text-[13px] font-bold text-primary block">ข้อตกลงและระเบียบคิวร่วมท่าเมืองเก่า</span>
+          <p class="text-[13px] mt-0.5 leading-snug">ระบบจ่ายงานทีละคันตามคิว (FIFO) เพื่อความเท่าเทียม ไม่ต้องแย่งกด หากท่านไม่พร้อมรับงานสามารถกดสละสิทธิ์เพื่อให้คิวถัดไปรับงาน โดยระบบจะย้ายท่านไปรอต่อท้ายแถวอัตโนมัติ</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface-container-lowest/95 backdrop-blur-xl shadow-[0_-2px_12px_rgba(13,59,102,0.06)] border-t border-outline-variant/20">
+    <div class="flex justify-around items-center h-16 px-space-xs">
+      <a class="flex flex-col items-center justify-center flex-1 h-full text-on-surface-variant hover:text-primary transition-colors" data-path="todays-queue" href="index.html">
+        <span class="material-symbols-outlined text-[22px]">format_list_numbered</span>
+        <span class="text-[10px] font-bold mt-0.5 truncate">คิวงานวันนี้</span>
+      </a>
+      <a aria-current="page" class="flex flex-col items-center justify-center flex-1 h-full transition-colors text-primary font-extrabold" data-path="available-jobs" href="jobs.html">
+        <span class="material-symbols-outlined text-[22px] text-secondary-container" style="font-variation-settings: 'FILL' 1;">hail</span>
+        <span class="text-[10px] font-bold mt-0.5 truncate">รับงานใหม่</span>
+      </a>
+      <a class="flex flex-col items-center justify-center flex-1 h-full text-on-surface-variant hover:text-primary transition-colors" data-path="incident-and-support" href="incident.html">
+        <span class="material-symbols-outlined text-[22px]">support_agent</span>
+        <span class="text-[10px] font-bold mt-0.5 truncate">แจ้งปัญหา</span>
+      </a>
+      <a class="flex flex-col items-center justify-center flex-1 h-full text-on-surface-variant hover:text-primary transition-colors" data-path="profile-and-earnings" href="earnings.html">
+        <span class="material-symbols-outlined text-[22px]">account_balance_wallet</span>
+        <span class="text-[10px] font-bold mt-0.5 truncate">รายได้ &amp; บัญชี</span>
+      </a>
+    </div>
+  </nav>
+
+  <script src="assets/app.js"></script>
+  <script>
+    (function () {
+      const totalTime = 45;
+      let timeLeft = totalTime;
+      const timerEl = document.getElementById('urgent-timer');
+      const progressEl = document.getElementById('urgent-progress');
+      const urgentBtn = document.getElementById('accept-urgent-btn');
+      const skipBtn = document.getElementById('skip-urgent-btn');
+
+      function forwardToNextDriver(reasonText) {
+        clearInterval(interval);
+        timerEl.textContent = 'ส่งต่อคิว 2 แล้ว';
+        if (progressEl) progressEl.style.width = '0%';
+        if (urgentBtn) {
+          urgentBtn.disabled = true;
+          urgentBtn.classList.add('opacity-50', 'pointer-events-none');
+          urgentBtn.textContent = reasonText;
+        }
+        if (skipBtn) skipBtn.disabled = true;
+        appNotify('ส่งต่อคิวงานให้น้าแดง สุขุมวิท (คิว 2) เรียบร้อยแล้ว');
+      }
+
+      const interval = setInterval(function () {
+        timeLeft--;
+        if (progressEl) {
+          progressEl.style.width = Math.max(0, (timeLeft / totalTime) * 100) + '%';
+        }
+        if (timeLeft <= 0) {
+          forwardToNextDriver('หมดเวลา — ส่งต่อคิวถัดไปแล้ว');
+        } else {
+          timerEl.textContent = 'เหลือเวลา ' + timeLeft + ' วินาที';
+        }
+      }, 1000);
+
+      if (urgentBtn) {
+        urgentBtn.addEventListener('click', function () {
+          clearInterval(interval);
+          urgentBtn.innerHTML = '<span class="material-symbols-outlined text-[22px] animate-spin">sync</span> <span>กำลังบันทึกรับงาน...</span>';
+          setTimeout(function () {
+            urgentBtn.innerHTML = '<span class="material-symbols-outlined text-[22px]">check_circle</span> <span>รับงานสำเร็จ! กำลังเปิดนำทาง</span>';
+            urgentBtn.classList.remove('bg-secondary-container', 'text-on-secondary');
+            urgentBtn.classList.add('bg-tertiary-container', 'text-on-tertiary');
+            setTimeout(() => goToRoute('active-navigation'), 600);
+          }, 500);
+        });
+      }
+
+      if (skipBtn) {
+        skipBtn.addEventListener('click', function () {
+          forwardToNextDriver('สละสิทธิ์ — ส่งต่อคิวถัดไปแล้ว');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
